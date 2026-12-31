@@ -40,8 +40,8 @@
     <small>ETÜT 17</small>
     <h1>Yamaç evi</h1>
     <p>Dışarıda sürükleyerek döndürün, sağ tuşla kaydırın, tekerlek veya iki parmakla yaklaşın. İçeride sürükleyerek çevreye bakın. Sahneye tıklayıp W A S D ile yatay hareket edin. ↺ seçilen bakışa döner.</p>
-    <p>3B parsel sınırı, orijinal parsel poligonundan yerel metre koordinatlarına çevrilmiştir. Sınır duvarı, sınırın yapılara göre konumu, kotlar ve çevre temsili tasarım öğeleridir. Ölçülmüş arazi modeli veya uygulama projesi değildir.</p>
-    <p>Üst kat ±0,00; alt kat −3,06. Üst kat, alt kat ve açınım kesiti için 2B planları açın. İç mekân ölçüleri Etüt 17’den alınmıştır; çatı, cephe, korkuluk ve peyzaj konsept düzeyinde yorumlanmıştır.</p>
+    <p>3B parsel sınırı, orijinal parsel poligonundan yerel metre koordinatlarına çevrilmiştir. Kuzey kenarındaki göreli kotlar 336 ada 29 parselin NASA SRTM (30 m) verisine göre düzenlenmiştir. Yapı kotları ve çevre temsilidir. Ölçülmüş arazi modeli veya uygulama projesi değildir.</p>
+    <p>Üst kat ±0,00; alt kat −3,06. Kat planları ve kuzey–güney kesiti için 2B planları açın. İç mekân ölçüleri Etüt 17’den alınmıştır; çatı, cephe, korkuluk ve peyzaj konsept düzeyinde yorumlanmıştır.</p>
   </dialog>
   </main>
 <main class="plan-view" id="plan-view" hidden>
@@ -52,7 +52,7 @@
   <nav class="plan-tabs" aria-label="Çizimler">
     <button aria-pressed="true" aria-controls="upper">Üst kat</button>
     <button aria-pressed="false" aria-controls="lower">Alt kat</button>
-    <button aria-pressed="false" aria-controls="section">Merdiven kesiti</button>
+    <button aria-pressed="false" aria-controls="section">Kuzey–Güney Kesiti</button>
   </nav>
   <p class="legend">Dar ekranda planı yatay kaydırabilirsiniz.</p>
   <!-- Plan coordinates: 40 units per metre, measured from the northwest corner. -->
@@ -86,35 +86,74 @@
       <rect class="soft" width="80" height="40" rx="3"/>
       <rect x="60" y="5" width="16" height="30" rx="4" fill="var(--cp-surface)"/>
     </g>
-    <rect id="pool" x="510" y="458" width="160" height="320"/>
+      <rect id="pool" x="144.8" y="458" width="160" height="320"/>
+      <g id="outside-stairs" transform="translate(0 302)">
+        <path class="wood" d="M0 0H144.8V52H52V144.8H0Z"/>
+        <use href="#flight" transform="translate(52 52) rotate(-90)"/>
+        <use href="#flight" y="52"/>
+        <path class="route" d="M141 26H26V141"/>
+      </g>
     <g id="suite">
       <path class="water" d="M46 0H144V98H46Z"/>
-      <path class="wall" d="M0 352V0H6 M42 0H144V352 M46 0V48 M46 84V98H144"/>
+      <path class="wall" d="M0 392V0H6 M42 0H144V392 M46 0V48 M46 84V98H144"/>
       <path d="M6 0V36A36 36 0 0 0 42 0 M46 48H82A36 36 0 0 1 46 84"/>
       <text x="96" y="33">Banyo</text>
-      <rect class="wood" x="4" y="105" width="24" height="76"/>
+      <rect class="wood" x="48" y="101" width="92" height="24"/>
+      <path d="M48 122H140 M71 122V125 M94 122V125 M117 122V125"/>
+      <rect x="4" y="167" width="3" height="50" fill="var(--cp-text)"/>
+      <text transform="translate(21 192) rotate(-90)">TV</text>
+      <text x="94" y="118">Dolap</text>
       <rect class="soft" x="51" y="156" width="80" height="72" rx="4"/>
-      <path d="M112 160V224M112 192H131M0 352H144M0 347H144"/>
+      <path d="M112 160V224M112 192H131M0 392H144M0 387H144"/>
+      <g transform="translate(0 40)">
+      <path d="M141 144H131 M141 242H131"/>
+      <circle cx="131" cy="144" r="1.5"/><circle cx="131" cy="242" r="1.5"/>
+      <rect class="soft" x="103" y="261" width="37" height="64" rx="5"/>
+      <path d="M132 266V320M104 293H132 M104 266H139 M104 320H139"/>
+      <rect class="wood" x="4" y="269" width="24" height="48"/>
+      <rect class="wood" x="4" y="320" width="12" height="20"><title>Kitaplık</title></rect>
+      <rect class="soft" x="29" y="283" width="20" height="20" rx="6"/>
+      <path d="M46 283Q53 293 46 303" stroke-width="3"/>
+      </g>
     </g>
   </defs>
 </svg>
 <section id="upper">
-  <p><b>±0,00 · Daha geniş bahçe.</b> Bahçe cephesi 1,50 m geri çekildi. Girişteki teknik oda kuzey duvarına yaslanıyor. Veranda havuz başında bitiyor; iki yanda yaklaşık 32 m² ek yeşil alan var.</p>
+  <p><b>±0,00 · Havuz terası.</b> Havuzun batı ve güney kenarları boyunca kesintisiz sonsuzluk taşması var.</p>
   <div class="sheet">
-    <svg viewBox="-36 -80 1060 890" role="img" aria-label="Üst kat, veranda ve orta havuz, kuzey yukarıda">
+    <svg viewBox="-36 -80 1160 890" role="img" aria-label="Üst kat, havuz ve dış merdivenler, kuzey yukarıda">
       <path d="M0 -42H988 M0 -49V-35 M494 -49V-35 M988 -49V-35"/>
       <text x="247" y="-51">12,35 m</text><text x="741" y="-51">12,35 m</text>
       <text x="494" y="-16" class="key">ANA GİRİŞ</text><text x="955" y="-10">K ↑</text>
-      <path class="soft" d="M0 302H730V482H988V714H0Z"/>
-      <rect x="42" y="302" width="688" height="156" fill="var(--cp-bg)"/>
+      <path class="soft" d="M144.8 302H730V482H988V714H328.8V458H144.8Z"/>
+      <path class="wood" d="M988 -70H1040V534H682V458H730V482H988Z"/>
+      <path class="route" d="M1014 -60V508H944"/>
+      <text transform="translate(1070 240) rotate(-90)">Üst bahçe girişi · 1,30 m</text>
+      <path d="M1040 530H988V534"/>
+      <text transform="translate(370 558) rotate(-90)">Üst bahçe</text>
+      <rect x="144.8" y="302" width="585.2" height="156" fill="var(--cp-bg)"/>
+      <path fill="var(--cp-surface)" d="M144.8 458V434H328.8V778H304.8V458Z"/>
       <use href="#pool" class="water"/>
-      <text x="590" y="600">Taşmalı havuz</text><text x="590" y="624">4 × 8 m</text>
-      <text x="255" y="636">Üst bahçe</text><text x="829" y="636">Üst bahçe</text>
-      <text x="398" y="375">Veranda</text><text x="398" y="395">3,90 m</text>
-      <path class="soft" d="M92 342H250V378H92Z M92 385H128V425H92Z M214 385H250V425H214Z"/>
-      <rect class="wood" x="143" y="393" width="56" height="28" rx="6"/>
+      <path stroke="var(--cp-accent)" stroke-width="4" d="M144.8 458V778H304.8"/>
+      <use href="#outside-stairs"/>
+      <text x="224.8" y="600">Taşmalı havuz</text><text x="224.8" y="624">4 × 8 m</text>
+      <path class="wood" d="M75 490H142V666H75Z M77.5 490V666 M86.5 490V666 M95.5 490V666 M104.5 490V666 M113.5 490V666 M122.5 490V666 M131.5 490V666 M140.5 490V666"/>
+      <text transform="translate(52 578) rotate(-90)">Ahşap pergola</text>
+      <text x="829" y="636">Üst bahçe</text>
+      <g class="soft">
+        <rect x="419" y="547" width="42" height="86" rx="4"/>
+        <rect x="467" y="547" width="42" height="86" rx="4"/>
+        <rect x="551" y="547" width="42" height="86" rx="4"/>
+        <rect x="599" y="547" width="42" height="86" rx="4"/>
+      </g>
+      <rect class="wood" x="868" y="485" width="64" height="33"/>
+      <rect x="882" y="490" width="36" height="24"/>
+      <path d="M888 490V514 M894 490V514 M900 490V514 M906 490V514 M912 490V514"/>
+      <text x="900" y="539">Barbekü</text>
+      <text x="424" y="375">Veranda</text><text x="424" y="395">3,90 m</text>
       <use href="#table" x="562" y="360"/>
-      <path class="wall" d="M0 302V0H464 M524 0H988V482H865 M750 482H730V302 M876 0V38 M876 78V122H988"/>
+      <path class="wall" d="M0 252V0H464 M524 0H988V482H865 M750 482H730V302 M876 0V38 M876 78V122H988"/>
+      <path d="M0 252V302 M5 252V297 M0 252H5"/>
       <path d="M464 0V60A60 60 0 0 0 524 0 M0 302H452 M536 302H730 M0 297H452 M536 297H730"/>
       <path class="wall" d="M324 0V54H374 M410 54H416V0"/>
       <path d="M374 54H410 M338 59H374" stroke-width="2"/>
@@ -160,53 +199,93 @@
   </div>
 </section>
 <section id="lower" hidden>
-  <p><b>−3,06 · Süit holü.</b> Güney kolunun son basamağından sağa dönünce doğrudan hole ulaşılıyor. Merdiven ile hol arasındaki yürüyüş 1,40 m kısaldı.</p>
+  <p><b>−3,06 · Alt veranda.</b> Batıdaki yürüyüş yolunun sonunda 12 rıhtlı merdiven −5,10 kotundaki bahçeye iner.</p>
   <div class="sheet">
-    <svg viewBox="-60 90 1180 810" role="img" aria-label="Alt kat, havuz haznesi ve batı verandası, kuzey yukarıda">
+    <svg viewBox="-124 90 1244 960" role="img" aria-label="Alt kat, batı verandası ve bahçe merdiveni, kuzey yukarıda">
       <text x="960" y="135">K ↑</text>
       <rect class="soft" x="0" y="714" width="988" height="160"/>
-      <text x="494" y="836">Alt bahçe</text>
-      <rect class="soft" x="0" y="282" width="192" height="432"/>
-      <text x="96" y="600">Veranda</text><text x="96" y="624">4,80 m</text>
-      <rect class="wood" x="192" y="282" width="796" height="80"/>
+      <text x="494" y="836">Alt bahçe −3,06</text>
+      <path class="wood" d="M-88 254H0V310H-32V830H-88Z"/>
+      <g transform="translate(-88 830)">
+        <rect width="56" height="183.6"/>
+        <use href="#flight" transform="scale(1.076923 1)"/>
+        <path d="M0 104.4H56 M0 116H56 M0 127.6H56"/>
+        <path class="route" d="M28 -18V149"/>
+      </g>
+      <rect class="soft" x="-32" y="957.6" width="176" height="56"/>
+      <text x="56" y="990">Bahçe −5,10</text>
+      <rect class="soft" x="0" y="242" width="192" height="472"/>
+      <path class="wood" d="M-32 458H144.8V810H-32Z"/>
+      <path class="wood" d="M988 714H304.8V778H144.8V810H90.8V832H358.8V765H988Z"/>
+      <text x="660" y="745">Alt verandaya giden yürüyüş yolu</text>
+      <rect x="75" y="490" width="66.8" height="176" stroke-dasharray="5 4"/>
+      <path class="soft" d="M104 518H142V638H104Z M54 506H90V542H54Z M54 614H90V650H54Z"/>
+      <path d="M133 518V638 M54 513H90 M54 643H90"/>
+      <rect class="wood" x="58" y="556" width="28" height="44" rx="3"/>
+      <text x="72" y="686">Alt veranda</text>
       <use href="#stair"/>
-      <path class="wood" d="M454.8 282V186H514.8V282"/>
-      <path class="wall" d="M0 282H454.8V242H310V134H454.8V186H514.8V282H988V286 M988 358V362 M192 282V298 M192 346V362"/>
-      <path class="route" d="M485 302V216H344V160H446"/>
+      <g transform="translate(0 -40)">
+      <rect class="wood" x="192" y="282" width="796" height="80"/>
+      <path class="wood" d="M454.8 282V226H514.8V282"/>
+      <path class="wall" d="M0 282H454.8 M310 282V174H454.8V226H514.8V282H988V298 M988 346V362 M192 282V298 M192 346V362"/>
+      <path d="M190 298V346H194V298Z M986 298V346H990V298Z M192 298H144A48 48 0 0 0 192 346 M988 298H1036A48 48 0 0 1 988 346"/>
+      <path class="route" d="M485 302V256H344V200H446"/>
       <text x="485" y="325" class="key">Çıkış</text>
-      <text x="402" y="327">Kesintisiz hol · 2,00 m</text><text x="1047" y="327">Alt giriş ←</text>
-      <text x="135" y="327">Veranda ←</text>
-      <path fill="var(--cp-surface-soft)" d="M480 362H700V714H480Z"/>
+      <text x="365" y="327">Hol · 2,00 m</text><text x="1072" y="327">Alt giriş ←</text>
+      <text x="237" y="327">Cam kapı</text><text x="943" y="327">Cam kapı</text>
+      </g>
+      <text x="94" y="284">Veranda ←</text>
       <use href="#pool" fill="var(--cp-highlight)" stroke-width="5"/>
-      <text x="590" y="606">Havuz haznesi</text><text x="590" y="630">4 × 8 m</text>
-      <path class="wall" d="M480 362H500 M540 362H700 M480 458H700"/>
-      <path d="M500 362V402A40 40 0 0 0 540 362"/>
-      <text x="602" y="417">Havuz teknik odası</text>
-      <use href="#suite" x="192" y="362"/><use href="#suite" x="336" y="362"/>
-      <use href="#suite" x="700" y="362"/><use href="#suite" x="844" y="362"/>
-      <text x="264" y="496">Süit 01</text><text x="408" y="496">Süit 02</text>
-      <text x="772" y="496">Süit 03</text><text x="916" y="496">Süit 04</text>
+      <use href="#outside-stairs"/>
+      <text x="224.8" y="600">Havuz haznesi</text>
+      <path class="wall" d="M192 322H212 M252 322H412 M192 322V458 M144.8 458H330 M370 458H412"/>
+      <text x="302" y="410">Servis alanı</text>
+      <path class="wall" d="M304.8 458V714H412"/>
+      <path d="M330 458V498A40 40 0 0 0 370 458"/>
+      <text transform="translate(358 586) rotate(-90)">Havuz teknik odası</text>
+      <use href="#suite" x="412" y="322"/><use href="#suite" x="556" y="322"/>
+      <use href="#suite" x="700" y="322"/><use href="#suite" x="844" y="322"/>
+      <text x="484" y="467">Süit 01</text><text x="628" y="467">Süit 02</text>
+      <text x="772" y="467">Süit 03</text><text x="916" y="467">Süit 04</text>
     </svg>
   </div>
 </section>
 <section id="section" hidden>
-  <p><b>Merdiven · Açınım kesiti.</b> Kuzey kolundan batıya inilir, ara sahanlıkta 180° dönülüp güney kolundan alt hole ulaşılır. Açınımda iki kol art arda gösterildi. Her kolda 9 rıht ve 8 basamak yüzeyi var.</p>
+  <p><b>Kuzey–Güney Kesiti · Batıdan doğuya bakış.</b> Garaj ve üst kat aynı kotta. Arazi güneye alçaldıkça alt kat bahçeye açılıyor. Farklı akslardaki yapılar ve bahçe basamakları birlikte gösterildi.</p>
   <div class="sheet">
-    <svg viewBox="0 0 1060 520" role="img" aria-label="Üst kat, ara sahanlık ve alt hol arasındaki merdiven kesiti">
-      <!-- 100 units per metre; the landing and floors form the last tread of each run. -->
-      <defs><path id="run" d="M0 0v17h29v17h29v17h29v17h29v17h29v17h29v17h29v17h29v17"/></defs>
-      <g class="wall" stroke-linejoin="round" stroke-linecap="square">
-        <path d="M40 90H233 M465 243H595 M827 396H1020"/>
-        <use href="#run" x="233" y="90"/><use href="#run" x="595" y="243"/>
+    <svg viewBox="0 0 1060 420" role="img" aria-label="Batıdan görünüş: kuzeyde garaj ve üst kat, güneyde alt kat ve kademeli bahçe">
+      <!-- 18 units per metre; x = 800 + 18z, y = 190 - 18h. -->
+      <text class="key" x="80" y="38">← KUZEY</text>
+      <text class="key" x="980" y="38">GÜNEY →</text>
+      <path class="soft" d="M24 130L96 144V190H449V245.08H714L771.4 281.8H865L1036 339V359H24Z"/>
+      <path stroke="var(--cp-success)" stroke-width="3" d="M24 130L96 144H208 M476 190H662 M662 245.08H714 M771.4 281.8H865L1036 339"/>
+      <path stroke="var(--cp-accent)" stroke-dasharray="7 5" stroke-width="2" d="M24 130L1036 339.6"/>
+      <path class="wall" d="M96 190V144H208 M96 190H210 M335 135H481 M340 135V190H662 M449 190V245.08H662"/>
+      <path d="M207 145V190 M210 190H340 M474 138V187 M478 138V187 M485 193V242 M658 193V242 M662 193V245 M662 190V172H652 M662 245.08H714"/>
+      <path class="wood" d="M112 183V173L126 170L139 158H165L181 170L193 174V183Z"/>
+      <circle class="soft" cx="129" cy="183" r="6"/><circle class="soft" cx="177" cy="183" r="6"/>
+      <path d="M714 245.08v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06"/>
+      <text class="key" x="152" y="119">Garaj · ±0,00</text>
+      <text x="274" y="176">Giriş yolu</text>
+      <text class="key" x="407" y="164">Üst kat · ±0,00</text>
+      <text x="511" y="175">Teras</text>
+      <g aria-label="Taşmalı havuzun 8 metrelik boyuna kesiti">
+        <path fill="var(--cp-surface)" stroke="none" d="M545 186H692V218H545Z"/>
+        <rect x="546.2" y="191.48" width="144" height="23.18" fill="var(--cp-link)" fill-opacity=".22" stroke="none"/>
+        <path stroke-width="3" d="M546.2 189V214.66H690.2V192"/>
+        <path stroke="var(--cp-link)" stroke-width="2" d="M547 191.48H690.2Q694 191.48 694 196V210"/>
+        <path d="M546.2 180V168 M546.2 174H690.2 M690.2 168V180"/>
+        <text class="key" x="618" y="158">Taşmalı havuz · 8 m</text>
       </g>
-      <text class="key" x="138" y="73">Üst kat · ±0,00</text>
-      <text class="key" x="530" y="224">−1,53</text>
-      <text class="key" x="921" y="379">Alt hol · −3,06</text>
-      <text x="530" y="272">Ara sahanlık</text>
-      <text x="392" y="143">9 × 17 cm</text><text x="754" y="296">9 × 17 cm</text>
-      <path d="M233 450H827 M233 442V458 M465 442V458 M595 442V458 M827 442V458"/>
-      <text x="349" y="478">8 × 29 cm = 2,32 m</text><text x="530" y="478">1,30 m</text>
-      <text x="711" y="478">8 × 29 cm = 2,32 m</text>
+      <text class="key" x="570" y="236">Alt kat · −3,06</text>
+      <text x="736" y="227">Alt bahçe</text>
+      <text class="key" x="856" y="267">Bahçe · −5,10</text>
+      <path stroke="var(--cp-accent)" stroke-dasharray="7 5" stroke-width="2" d="M48 390H108"/>
+      <text x="246" y="395">Temsili doğal eğim · %20,7</text>
+      <path stroke="var(--cp-success)" stroke-width="3" d="M427 390H487"/>
+      <text x="582" y="395">Düzenlenmiş arazi</text>
+      <path d="M812 390H992 M812 384V396 M902 384V396 M992 384V396"/>
+      <text x="812" y="380">0</text><text x="902" y="380">5</text><text x="992" y="380">10 m</text>
     </svg>
   </div>
 </section>

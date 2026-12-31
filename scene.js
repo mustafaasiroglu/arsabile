@@ -212,8 +212,8 @@
       rise: 0.17,
       tread: 11.6,
     },
-    Jt = { west: 318 + lo, east: 478 + lo, north: 458, south: 778 },
-    nd = [0, 144, 508, 652],
+    Jt = { west: 144.8, east: 304.8, north: 458, south: 778 },
+    nd = [412, 556, 700, 844],
     oe = (i, t, e) => [jt(i), t, ee(e)];
   function id(i) {
     let { box: t, add: e, cushion: n, finish: s } = Fr(i),
@@ -315,16 +315,26 @@
           -0.16,
         );
     }
-    function F(w, L, I, k, j) {
+    const oak = Le.clone();
+    oak.color.setRGB(1.55, 2.05, 2.65);
+    const paleOak = oak.clone();
+    paleOak.color.setRGB(1.95, 3.45, 6.5);
+    const screen = new MeshPhongMaterial({ color: "#111c24", shininess: 85 });
+    function F(w, L, I, k, j, openFrame = false) {
       let tt = w + I / 2,
         xt = L + k / 2;
-      (g(Le, tt, j + 0.22, xt, f(I), 0.36, f(k)),
-        M(Be, tt, j + 0.46, xt, f(I), 0.25, f(k)),
+      if (openFrame) {
+        g(oak, tt, j + 0.285, xt, f(I), 0.1, f(k));
+        for (const leg of [w + 5, w + I - 5])
+          for (const end of [L + 5, L + k - 5])
+            R(oak, leg, j + 0.12, end, 0.045, 0.24, 0.032);
+      } else g(Le, tt, j + 0.22, xt, f(I), 0.36, f(k));
+      (M(Be, tt, j + 0.46, xt, f(I), 0.25, f(k)),
         M(Ur, w + I * 0.3, j + 0.61, xt, f(I * 0.5), 0.06, f(k - 0.13)));
       let Z = k > 50 ? [-k * 0.24, k * 0.24] : [0];
       for (let ut of Z)
         M(Be, w + I * 0.83, j + 0.65, xt + ut, 0.36, 0.15, f(k) * 0.39);
-      g(Le, w + I + 1, j + 0.53, xt, 0.065, 1.06, f(k));
+      g(openFrame ? oak : Le, w + I + 1, j + 0.53, xt, 0.065, 1.06, f(k));
     }
     function P(w, L, I) {
       (g(Le, w, I + 0.43, L, 0.6, 0.84, 0.48),
@@ -340,7 +350,12 @@
       p(0, 524, 988, 0, se),
       u(Le, 464, -2, 524, 2, 2.7, 0.48),
       A(464, 524, 0, 0, 2, !1),
-      x(0, 0, 302, 0, se),
+      x(0, 0, 252, 0, se),
+      u(Ti, -0.5, 252, 0.5, 302, h / 2, h - 0.06),
+      g(ue, 0, h / 2, 252, 0.12, h, 0.06),
+      g(ue, 0, h / 2, 302, 0.12, h, 0.12),
+      u(ue, -2, 252, 2, 302, 0.033, 0.065),
+      u(ue, -2, 252, 2, 302, h - 0.033, 0.065),
       x(988, 0, 482, 0, se),
       A(0, 452, 302, 0, 5),
       A(452, 536, 302, 0, 2, !1),
@@ -349,6 +364,16 @@
       p(482, 730, 750, 0, se),
       p(482, 865, 988, 0, se),
       A(750, 865, 482, 0, 3),
+      u(se, 872, 485, 928, 514, 0.41, 0.82),
+      d(868, 485, 932, 518, 0.9, Ie, 0.08),
+      u(se, 878, 485, 922, 490, 1.25, 0.7),
+      u(se, 878, 490, 882, 514, 1.25, 0.7),
+      u(se, 918, 490, 922, 514, 1.25, 0.7),
+      d(882, 490, 918, 514, 0.96, ue, 0.06),
+      d(876, 485, 924, 516, 1.73, se, 0.13),
+      u(se, 886, 486, 914, 505, 2.725, 1.99),
+      d(883, 483, 917, 508, 3.8, ue, 0.08),
+      g(ue, 900, 1.04, 514, 0.92, 0.035, 0.035),
       x(324, 0, 54),
       x(416, 0, 54),
       p(54, 324, 374),
@@ -392,67 +417,148 @@
       d(758, 4, 868, 33, 0.98, Ie, 0.08),
       m(602, 76, 722, 112),
       d(600, 75, 724, 113, 0.98, Ie, 0.08));
+    for (let bar = 883; bar < 918; bar += 2)
+      g(ue, bar, 1.04, 502, 0.018, 0.018, 0.6);
     for (let w of [634, 690])
       (R(ue, w, 2.58, 94, 0.013, 0.68), R(Zn, w, 2.17, 94, 0.11, 0.2, 0.18));
     (_(662, 204),
-      d(lo, 282, lo + 796, 714, -3.06),
-      d(0, 282, lo, 714, -3.06),
-      d(vt.west, vt.north, vt.exit, 282, -3.06),
-      p(282, 0, vt.east, -3.06, se),
-      p(282, vt.exit, lo + 796, -3.06, se));
-    for (let [w, L] of [
-      [282, 298],
-      [346, 714],
-    ])
-      x(lo, w, L, -3.06, se);
-    for (let [w, L] of [
-      [282, 286],
-      [358, 714],
-    ])
-      x(lo + 796, w, L, -3.06, se);
-    (x(vt.west, vt.north, 282, -3.06, se),
+      d(0, vt.south, lo + 796, 714, -3.06),
+      d(vt.west, vt.north, vt.exit, vt.south, -3.06),
+      p(vt.south, 0, vt.east, -3.06, se),
+      p(vt.south, vt.exit, lo + 796, -3.06, se));
+    for (const [wall, end] of [[lo, 458], [lo + 796, 714]]) {
+      x(wall, vt.south, 258, -3.06, se);
+      x(wall, 306, end, -3.06, se);
+      x(wall, 258, 306, -0.76, se, 0.64);
+      u(Ti, wall - 0.5, 258, wall + 0.5, 306, -1.91, 2.3);
+      for (const jamb of [258, 306])
+        g(ue, wall, -1.91, jamb, 0.09, 2.3, 0.07);
+      for (const height of [-3.03, -0.79])
+        g(ue, wall, height, 282, 0.09, 0.06, 1.2);
+      for (const side of [-1, 1])
+        R(ue, wall + side * 2, -1.96, 300, 0.018, 0.42);
+    }
+    (x(vt.west, vt.north, vt.south, -3.06, se),
       p(vt.north, vt.west, vt.east, -3.06, se),
-      x(vt.exit, vt.split, 282, -3.06, se),
+      x(vt.exit, vt.split, vt.south, -3.06, se),
       p(vt.split, vt.east, vt.exit, -3.06, se));
-    for (let w of nd.map((n) => n + lo)) {
-      (p(362, w, w + 6, -3.06),
-        p(362, w + 42, w + 144, -3.06),
-        x(w + 46, 362, 410, -3.06),
-        x(w + 46, 446, 460, -3.06),
-        p(460, w + 46, w + 144, -3.06),
-        d(w + 47, 363, w + 142, 459, -3.06 + 0.013, c, 0.016),
-        P(w + 62, 379, -3.06),
-        g(Be, w + 119, -3.06 + 0.25, 443, 0.43, 0.48, 0.66),
-        u(Ti, w + 101, 365, w + 104, 410, -3.06 + 0.99, 1.98),
-        m(w + 4, 467, w + 28, 543, 2.13, -3.06),
-        d(w + 38, 509, w + 140, 608, -3.06 + 0.017, Lc, 0.013),
-        F(w + 51, 518, 80, 72, -3.06));
-      for (let L of [506, 604])
+    for (let w of nd) {
+      (p(322, w, w + 6, -3.06),
+        p(322, w + 42, w + 144, -3.06),
+        x(w + 46, 322, 370, -3.06),
+        x(w + 46, 406, 420, -3.06),
+        p(420, w + 46, w + 144, -3.06),
+        d(w + 47, 323, w + 142, 419, -3.06 + 0.013, c, 0.016),
+        P(w + 62, 339, -3.06),
+        g(Be, w + 119, -3.06 + 0.25, 403, 0.43, 0.48, 0.66),
+        u(Ti, w + 101, 325, w + 104, 370, -3.06 + 0.99, 1.98),
+        u(paleOak, w + 48, 423, w + 140, 445, -1.86, 2.2),
+        u(paleOak, w + 50, 425, w + 138, 443, -3.01, 0.1),
+        d(w + 38, 469, w + 140, 568, -3.06 + 0.017, Lc, 0.013),
+        F(w + 51, 478, 80, 72, -3.06, true));
+      for (let door = 0; door < 4; door++) {
+        const left = w + 48 + door * 23;
+        u(paleOak, left + 0.2, 445, left + 22.8, 447, -1.86, 2.18);
+        g(paleOak, left + (door % 2 ? 2 : 21), -1.98, 448, 0.035, 0.44, 0.05);
+      }
+      g(ue, w + 5, -1.83, 514, 0.085, 0.72, 1.26);
+      g(screen, w + 6.8, -1.83, 514, 0.012, 0.68, 1.21);
+      for (let L of [466, 564])
         (m(w + 114, L - 6, w + 135, L + 6, 0.53, -3.06),
-          T(w + 124, -3.06 + 1.23, L));
+          g(ue, w + 136, -1.9, L, 0.25, 0.018, 0.018),
+          R(ue, w + 131, -1.95, L, 0.035, 0.11),
+          R(Zn, w + 131, -2.008, L, 0.029, 0.008));
+      M(Be, w + 121, -2.74, 655, 0.88, 0.45, 1.6);
+      M(Be, w + 136, -2.41, 655, 0.22, 0.51, 1.6);
+      for (const end of [625, 685])
+        M(Be, w + 121, -2.6, end, 0.88, 0.54, 0.12);
+      for (const center of [641, 669])
+        M(Ur, w + 128, -2.43, center, 0.18, 0.31, 0.58);
+      g(oak, w + 16, -2.33, 655, 0.6, 0.05, 1.2);
+      for (const end of [682, 702])
+        g(paleOak, w + 10, -2.5, end, 0.3, 1.12, 0.025);
+      for (let shelf = 0; shelf < 4; shelf++)
+        g(paleOak, w + 10, -2.99 + shelf * 0.345, 692, 0.3, 0.025, 0.48);
+      for (const [index, cover] of [Ur, Be, Nc, c, ue].entries()) {
+        const height = 0.21 + (index % 3) * 0.03;
+        g(cover, w + 11, -2.6325 + height / 2, 685 + index * 1.6, 0.21, height, 0.038);
+      }
+      g(oak, w + 16, -2.405, 655, 0.54, 0.1, 1.08);
+      g(ue, w + 27.2, -2.4, 655, 0.025, 0.018, 0.22);
+      for (const leg of [6, 26])
+        for (const end of [633, 677])
+          R(oak, w + leg, -2.705, end, 0.035, 0.71, 0.022);
+      M(Ur, w + 39, -2.61, 655, 0.48, 0.12, 0.48);
+      for (const end of [647, 663]) {
+        R(oak, w + 31, -2.86, end, 0.028, 0.4, 0.018);
+        R(oak, w + 47, -2.68, end, 0.024, 0.76, 0.018);
+      }
+      M(Ur, w + 48, -2.29, 655, 0.12, 0.29, 0.52);
       A(w + 3, w + 141, 714, -3.06, 3);
       for (let L = 0; L < 7; L++)
         g(Le, w + 10 + L * 3, -3.06 + h / 2, 715, 0.055, h, 0.14);
       S(w + 116, -3.06, 741, 0.78);
     }
-    for (let w of [144, 288, 508, 652]) x(w + lo, 362, 714, -3.06, se);
-    for (let [w, L] of [
-      [lo, lo + 288],
-      [lo + 508, lo + 796],
-      [0, lo],
-    ])
-      d(w, w ? 362 : 302, L, 714, -0.197, Ya, 0.038);
-    (p(362, lo + 288, lo + 308, -3.06),
-      p(362, lo + 348, lo + 508, -3.06),
-      p(458, lo + 288, lo + 508, -3.06, se),
-      m(lo + 386, 391, lo + 477, 418, 1.27, -3.06),
-      R(ue, lo + 402, -3.06 + 0.38, 430, 0.29, 0.76),
-      R(ue, lo + 432, -3.06 + 0.38, 430, 0.29, 0.76),
-      d(0, 714, lo + 796, 765, -3.06, Ie),
-      d(0, 765, lo + 796, 874, -3.06, o, 0.14),
-      _(96, 540, -3.06),
+    for (let w of nd) x(w, 322, 714, -3.06, se);
+    (d(144.8, 302, nd[0], 458, -0.197, Ya, 0.038),
+      d(nd[0], 322, 988, 714, -0.197, Ya, 0.038),
+      p(322, lo, 212, -3.06),
+      p(322, 252, nd[0], -3.06),
+      p(458, Jt.west, 330, -3.06, se),
+      p(458, 370, nd[0], -3.06, se),
+      p(714, Jt.east, nd[0], -3.06, se),
+      m(314, 530, 343, 615, 1.27, -3.06),
+      R(ue, 334, -2.68, 658, 0.29, 0.76),
+      R(ue, 374, -2.68, 658, 0.29, 0.76),
+      d(-32, 458, 0, 714, -3.06, Ie),
+      d(-32, 714, Jt.west, 810, -3.06, Ie),
       S(28, -3.06, 690, 0.8),
-      S(164, -3.06, 306, 0.7));
+      S(126, -3.06, 431, 0.7));
+    const pathWidth = 51;
+    const pathEast = Jt.east + 3 + pathWidth;
+    const pathSouth = Jt.south + 3 + pathWidth;
+    const pathWest = Jt.west - 3 - pathWidth;
+    d(pathEast, 714, lo + 796, 714 + pathWidth, -3.06, Ie);
+    d(Jt.east, 714, pathEast, pathSouth, -3.06, Ie);
+    d(Jt.west, Jt.south, Jt.east, pathSouth, -3.06, Ie);
+    d(pathWest, 810, Jt.west, pathSouth, -3.06, Ie);
+    d(-32, 810, pathWest, 874, -3.06, o, 0.14);
+    d(pathWest, pathSouth, pathEast, 874, -3.06, o, 0.14);
+    d(pathEast, 714 + pathWidth, lo + 796, 874, -3.06, o, 0.14);
+    const gardenLevel = -3.06 - 12 * vt.rise;
+    const landing = 830 + 11 * vt.tread;
+    for (let step = 0; step < 11; step++) {
+      const start = 830 + step * vt.tread;
+      const level = -3.06 - (step + 1) * vt.rise;
+      d(-88, start, -32, start + vt.tread, level, Ie, level - gardenLevel + 0.2);
+      for (const edge of [-87, -33])
+        g(ue, edge, level + 0.45, start, 0.045, 0.9, 0.045);
+    }
+    for (const edge of [-87, -33])
+      e(ue, new BoxGeometry(0.055, 0.055, 12 * Math.hypot(f(vt.tread), vt.rise)),
+        jt(edge), -3.06 + 0.9 - 6 * vt.rise, ee(830 + 5 * vt.tread),
+        Math.atan2(vt.rise, f(vt.tread)));
+    d(-88, landing, -32, landing + 56, gardenLevel, Ie);
+    d(-32, landing, 144, landing + 56, gardenLevel, o);
+    const poolWall = Jt.west - 3;
+    M(Be, poolWall - 20, -2.74, 578, 0.9, 0.45, 3);
+    M(Be, poolWall - 4.5, -2.41, 578, 0.22, 0.51, 3);
+    for (const offset of [-40, 0, 40])
+      M(offset ? Ur : Nc, poolWall - 13, -2.43, 578 + offset, 0.18, 0.31, 0.38);
+    m(58, 556, 86, 600, 0.4, -3.06);
+    for (const side of [-1, 1]) {
+      const center = 578 + side * 54;
+      M(Be, 72, -2.74, center, 0.9, 0.45, 0.9);
+      M(Be, 72, -2.41, center + side * 15.5, 0.9, 0.51, 0.22);
+      M(Nc, 72, -2.43, center + side * 7, 0.38, 0.31, 0.18);
+    }
+    for (const end of [494, 662]) {
+      g(ue, 79, -1.86, end, 0.07, 2.4, 0.07);
+      u(Le, 75, end - 2, poolWall, end + 2, -0.66, 0.12);
+    }
+    for (let slat = 77.5; slat < poolWall; slat += 9)
+      g(Le, slat, -0.52, 578, 0.11, 0.16, 4.4);
+    T(109, -0.64, 578);
     for (let w = 0; w < 8; w++) {
       let L = vt.east - w * vt.tread,
         I = vt.turn + w * vt.tread;
@@ -468,7 +574,7 @@
         ));
     }
     (d(vt.west, vt.north, vt.turn, vt.south, -1.53, Le, 0.17),
-      d(vt.east, vt.split, vt.exit, 282, -3.06, se, 0.18));
+      d(vt.east, vt.split, vt.exit, vt.south, -3.06, se, 0.18));
     for (let [w, L, I] of [
       [vt.north, vt.west, vt.east],
       [vt.south, vt.west, vt.east],
@@ -480,7 +586,7 @@
       z = f(7 * vt.tread),
       U = Math.atan2(B, z),
       G = new Mesh(new BoxGeometry(Math.hypot(z, B), 0.045, 0.055), ue);
-    (G.position.set(jt((vt.turn + vt.east) / 2), 0.96 - 4.5 * vt.rise, ee(188)),
+    (G.position.set(jt((vt.turn + vt.east) / 2), 0.96 - 4.5 * vt.rise, ee(vt.split + 2)),
       (G.rotation.z = U),
       i.add(G));
     for (let w = 0; w < 8; w++)
@@ -488,19 +594,18 @@
         ue,
         vt.east - (w + 0.5) * vt.tread,
         -(w + 1) * vt.rise + 0.48,
-        188,
+        vt.split + 2,
         0.045,
         0.96,
         0.05,
       );
-    (d(42, 302, 730, 458, 0),
-      d(0, 302, 42, 458, -0.018, o),
-      d(0, 458, Jt.west, 714, -0.018, o),
-      d(Jt.east, 458, 730, 482, -0.018, o),
-      d(Jt.east, 482, lo + 796, 714, -0.018, o));
+    (d(144.8, 302, 730, 458, 0),
+      d(nd[0], 458, 682, 534, -0.018, o),
+      d(682, 458, 730, 482, 0, Ie),
+      d(682, 482, 988, 534, 0, Ie),
+      d(nd[0], 534, lo + 796, 714, -0.018, o));
     for (let [w, L] of [
-      [0, Jt.west],
-      [Jt.east, lo + 796],
+      [Jt.east + 24, lo + 796],
     ]) {
       (p(714, w, L, -0.18, ue, 0.18),
         u(Ti, w, 713, L, 715, 0.44, 0.9),
@@ -509,21 +614,16 @@
         g(ue, I, 0.44, 714, 0.043, 0.93, 0.056);
     }
     for (let [w, L, I] of [
-      [0, 305, 714],
-      [lo + 796, 482, 714],
+      [144.8, 354, 458],
+      [lo + 796, 534, 714],
     ]) {
       (u(Ti, w - 1, L, w + 1, I, 0.44, 0.9),
         u(ue, w - 2, L, w + 2, I, 0.91, 0.045));
       for (let k = L + 3; k <= I; k += 48)
         g(ue, w, 0.44, k, 0.045, 0.93, 0.057);
     }
-    (_(622, 380),
-      b(171, 360, 3.9, 0.9),
-      b(109, 405, 0.89, 0.98),
-      b(232, 405, 0.89, 0.98),
-      m(143, 393, 199, 421, 0.4));
+    _(622, 380);
     for (let [w, L] of [
-      [87, 265],
       [545, 694],
     ]) {
       for (let I = w; I <= L; I += 9) g(Le, I, 2.81, 371, 0.11, 0.16, 3.55);
@@ -532,8 +632,8 @@
       T((w + L) / 2, 2.72, 395);
     }
     for (let [w, L] of [
-      [115, 590],
-      [740, 578],
+      [464, 590],
+      [596, 590],
     ]) {
       for (let I of [-24, 24])
         (g(Le, w + I, 0.13, L, 1.06, 0.22, 2.17),
@@ -545,43 +645,67 @@
         R(Be, w, 2.115, L - 49, 0.1, 0.1, 1.13));
     }
     for (let [w, L] of [
-      [20, 497],
-      [28, 685],
-      [290, 684],
       [470, 686],
-      [772, 508],
+      [772, 550],
       [775, 684],
-      [272, 446],
+      [392, 425],
       [712, 435],
     ])
       S(w, 0, L, 1);
-    for (let [w, L, I] of [
-      [Jt.west, Jt.north, Jt.south],
-      [Jt.east, Jt.north, Jt.south],
-    ])
-      (u(se, w - 3, L, w + 3, I, -3.06 / 2, 3.06),
-        u(Ie, w - 4, L, w + 4, I, -0.039, 0.078));
-    (u(l, Jt.west, Jt.south - 4, Jt.east, Jt.south + 3, -0.24, 0.48),
+    const marble = Be.clone();
+    marble.roughness = 0.38;
+    const rim = 24;
+    d(Jt.east + rim, Jt.north, nd[0], 714, -0.018, o);
+    x(Jt.east, Jt.north, Jt.south, -3.06, se, 3);
+    d(Jt.east, Jt.north, Jt.east + rim, Jt.south, 0, marble, 0.18);
+    d(Jt.west, Jt.north - rim, Jt.east + rim, Jt.north, 0.004, marble, 0.08);
+    x(Jt.west, Jt.north, Jt.south, -3.06, se, 2.59);
+    u(l, Jt.west - 3, Jt.north, Jt.west + 3, Jt.south + 3, -0.282, 0.4);
+    (u(l, Jt.west, Jt.south - 3, Jt.east, Jt.south + 3, -0.282, 0.4),
       p(Jt.south, Jt.west, Jt.east, -3.06, se, 2.59),
       d(Jt.west, Jt.north, Jt.east, Jt.south, -1.37, l),
-      d(Jt.west, Jt.north - 5, Jt.east, Jt.north + 2, 0, Ie, 0.09),
-      d(-12, -12, 739, 314, 3.18, a, 0.24),
-      d(739, -12, 1e3, 494, 3.18, a, 0.24));
+      d(-12, -12, 718, 314, 3.18, a, 0.24),
+      d(718, -12, 1e3, 494, 3.18, a, 0.24));
     for (let [w, L, I, k] of [
       [-13, -13, 1001, -9],
-      [-13, 310, 735, 314],
-      [735, 490, 1001, 494],
+      [-13, 310, 718, 314],
+      [718, 490, 1001, 494],
       [-13, -9, -9, 310],
       [997, -9, 1001, 490],
-      [735, 314, 739, 490],
+      [718, 310, 722, 490],
     ])
       u(ue, w, L, I, k, 3.12, 0.15);
-    for (let [w, L] of [
-      [6, 310],
-      [6, 510],
-      [6, 708],
-    ])
-      g(se, w, -3.06 / 2, L, 0.28, 3.06, 0.28);
+    d(0, 302, 52, 354, -1.53, Ie, 1.53);
+    x(0, 302, 354, -1.53, Ti, 0.9);
+    x(0, 302, 354, -0.63, ue, 0.045);
+    const slope = Math.atan2(vt.rise, f(vt.tread));
+    const railLength = Math.hypot(f(vt.tread), vt.rise);
+    d(988, 0, 1040, 534, 0, Ie, 0.24);
+    for (const z of [224, 370, 510])
+      g(se, 1034, -1.53, z, 0.24, 3.06, 0.24);
+    u(Ti, 1039, 0, 1041, 534, 0.45, 0.9);
+    u(ue, 1038, 0, 1042, 534, 0.92, 0.045);
+    for (let z = 0; z < 534; z += 48)
+      g(ue, 1040, 0.45, z, 0.045, 0.9, 0.045);
+    u(Ti, 988, 533, 1040, 535, 0.45, 0.9);
+    u(ue, 988, 532, 1040, 536, 0.92, 0.045);
+    for (const edge of [988, 1040])
+      g(ue, edge, 0.45, 534, 0.045, 0.9, 0.045);
+    for (let step = 0; step < 8; step++) {
+      const east = 144.8 - step * vt.tread;
+      const north = 354 + step * vt.tread;
+      const level = -(step + 1) * vt.rise;
+      d(east - vt.tread, 302, east, 354, level, Ie, 3.06 + level);
+      d(0, north, 52, north + vt.tread, level - 1.53, Ie, 1.53 + level);
+      g(ue, east, level + 0.45, 354, 0.045, 0.9, 0.045);
+      const rail = new BoxGeometry(railLength, 0.055, 0.055).rotateZ(slope);
+      e(ue, rail, jt(east - vt.tread / 2), level + 0.9 - vt.rise / 2, ee(354));
+      for (const edge of [0, 52]) {
+        g(ue, edge, level - 1.08, north, 0.045, 0.9, 0.045);
+        e(ue, new BoxGeometry(0.055, 0.055, railLength),
+          jt(edge), level - 0.63, ee(north), slope);
+      }
+    }
     s();
     let X = Xi(256, (w, L) => {
       let I = w.createImageData(L, L);
@@ -772,13 +896,28 @@
     }
     return { crown: o, tree: a, finish: c };
   }
-  var R_ = 76 / 367,
-    Ai = (i, t = 0) => -(i + 32) * R_ + 0.14 * t;
+  const baseSlope = (z, x) => -(z + 32) * (76 / 367) + 0.14 * x;
+  // 336/29 SRTM north edge. Preserve the model's level at the western end.
+  const northDatum = 208 - baseSlope(parcel[3][1], parcel[3][0]);
+  const northEdge = [208, 208, 209].map((height, index) => {
+    const [x, z] = parcel[3 - index];
+    return { x, correction: height - northDatum - baseSlope(z, x) };
+  });
+  function Ai(z, x = 0) {
+    const base = baseSlope(z, x);
+    const [west, middle, east] = northEdge;
+    if (x <= west.x || z >= -12) return base;
+    const [a, b] = x < middle.x ? [west, middle] : [middle, east];
+    const correction = MathUtils.lerp(a.correction, b.correction,
+      Math.min(1, (x - a.x) / (b.x - a.x)));
+    return base + correction * MathUtils.smoothstep(-z, 12, 35) *
+      (1 - MathUtils.smoothstep(x, east.x, east.x + 35));
+  }
   var Oc = jt(0),
     Ka = ee(0),
     $a = jt(lo + 796),
     od = jt(-60),
-    kM = ee(282),
+    kM = ee(vt.south),
     Ei = Math.atan2(7, 35),
     qe = (i) => -45 + (i + 10) * Math.tan(Ei),
     ze = 7.5,
@@ -805,7 +944,7 @@
     zc = -90 / 285,
     I_ = (ja + 0.7) * Math.hypot(1, zc),
     li = (i) => 35 + (i + 35) * zc - I_,
-    on = ee(322),
+    on = ee(vt.south + 40),
     zr = -25,
     Ls = Fc(
       [
@@ -855,6 +994,32 @@
   function wi(i, t, e, n, s, r) {
     return Math.max(e - i, i - n, s - t, t - r, 0);
   }
+  const roadSide = Ls.map((point, index) => {
+    const direction = Ls[Math.min(index + 1, Ls.length - 1)].clone()
+      .sub(Ls[Math.max(0, index - 1)]);
+    return point.clone().add(new Vector3(-direction.z, 0, direction.x).setLength(ja));
+  });
+  function roadSideAt(x) {
+    const index = roadSide.findIndex(point => point.x >= x);
+    const a = roadSide[index - 1], b = roadSide[index];
+    return a.clone().lerp(b, (x - a.x) / (b.x - a.x));
+  }
+  const approach = roadSideAt(jt(1014));
+  const approachLeft = roadSideAt($a), approachRight = roadSideAt(jt(1040));
+  const approachStart = Math.max(approachLeft.z, approachRight.z);
+  const approachDrop = -approach.y - 0.045;
+  const approachRisers = Math.max(2, Math.ceil(approachDrop / vt.rise));
+  const approachTread = 0.34;
+  const approachTop = approachStart + (approachRisers - 1) * approachTread;
+  const gardenPath = new CatmullRomCurve3([
+    new Vector3(-3.3, 0, -30.5),
+    new Vector3(-6.6, 0, -29.8),
+    new Vector3(-9.6, 0, -27.4),
+    new Vector3(-9.5, 0, -23.6),
+    new Vector3(od, 0, on - 1.8),
+    new Vector3(od, 0, on - 0.7),
+  ]);
+  const pathSteps = gardenPath.getSpacedPoints(20);
   function dd(i, t) {
     let e = Ai(t, i);
     function n(c, l, h) {
@@ -868,13 +1033,16 @@
       (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + apronDepth), -0.22, 0.8),
       n(wi(i, t, jt(0), jt(988), ee(0), ee(282)), -0.22, 0.85),
       n(wi(i, t, jt(730), jt(988), ee(282), ee(483)), -3.06 - 0.23, 1.4),
-      n(wi(i, t, jt(-4), jt(lo + 800), ee(280), ee(874)), -3.06 - 0.19, 1.7),
+      n(wi(i, t, jt(-4), jt(lo + 800), kM - 0.05, ee(874)), -3.06 - 0.19, 1.7),
       n(
         wi(i, t, jt(vt.west - 3), jt(vt.exit + 2), ee(vt.north - 3), ee(282)),
         -3.06 - 0.24,
         0.4,
       ),
-      n(wi(i, t, jt(-85), jt(0), ee(284), ee(759)), -3.06 - 0.2, 1),
+      n(wi(i, t, jt(-88), jt(0), on - 0.7, ee(830)), -3.26, 1),
+      n(wi(i, t, jt(-88), jt(-32), ee(830), ee(1014)),
+        -3.36 - 2.04 * MathUtils.clamp((t - ee(830)) / (11 * vt.tread / 40), 0, 1), 0.8),
+      n(wi(i, t, jt(-88), jt(144), ee(958), ee(1014)), -5.28, 1.5),
       n(wi(i, t, jt(494) - 1.2, jt(494) + 1.2, -30, ee(0)), -0.19, 0.9),
       n(wi(i, t, $a, li(on), on - 1.25, on + 1.25), -3.06 - 0.2, 1),
       (i > 9 && t < 14) || t < -24)
@@ -886,7 +1054,43 @@
         u < c && ((c = u), (l = f.y));
       }
       let h = t < qe(i) + 4 ? 0.5 : 0.11;
-      n(Math.max(0, Math.sqrt(c) - ja - 0.3), l - h, 1.7);
+      const roadGap = Math.sqrt(c) - ja;
+      n(Math.max(0, roadGap - 0.3), l - h, 1.7);
+      if (i >= $a && i <= li(t) && t >= Math.min(approachLeft.z, approachRight.z) && t <= on - 1.25) {
+        const walkLevel = -approachDrop * MathUtils.clamp((approachTop - t) /
+          (approachTop - approachStart), 0, 1);
+        const shoulder = jt(1040) + 2;
+        const roadEdge = li(t) - ja * Math.hypot(1, zc);
+        const across = MathUtils.clamp((i - shoulder) / (roadEdge - shoulder), 0, 1);
+        const towardEntry = MathUtils.clamp((t - ee(186)) / (on - 1.25 - ee(186)), 0, 1);
+        const upper = MathUtils.lerp(walkLevel - 0.002, -3.26, towardEntry);
+        const roadLevel = MathUtils.lerp(ud, -3.06, MathUtils.clamp((t - zr) / (on - zr), 0, 1));
+        const bank = MathUtils.lerp(upper, roadLevel - 0.11, across);
+        const clearance = Math.max(0, roadGap - 0.1);
+        e = MathUtils.lerp(l - h, bank, Math.min(1, clearance / 1.2));
+        if (i <= jt(1040)) e = Math.min(e, t <= approachTop ? upper - vt.rise : upper);
+      }
+    }
+    if (i > -12 && i < -2 && t > -33 && t < on) {
+      let nearest = Infinity, grade = 0;
+      for (let k = 1; k < pathSteps.length; k++) {
+        const start = pathSteps[k - 1], end = pathSteps[k];
+        const dx = end.x - start.x, dz = end.z - start.z;
+        const fraction = MathUtils.clamp(((i - start.x) * dx + (t - start.z) * dz) /
+          (dx * dx + dz * dz), 0, 1);
+        const distance = Math.hypot(i - start.x - fraction * dx, t - start.z - fraction * dz);
+        if (distance < nearest) {
+          nearest = distance;
+          grade = -3.06 * (k - 1 + fraction) / (pathSteps.length - 1);
+        }
+      }
+      n(Math.max(0, nearest - 0.68), grade - 0.2, 1.1);
+    }
+    if (i >= $a && i <= li(t) && t >= on - 1.25 && t <= ee(874)) {
+      const roadEdge = li(t) - ja * Math.hypot(1, zc);
+      const across = MathUtils.clamp((i - $a) / (roadEdge - $a), 0, 1);
+      const lawn = MathUtils.lerp(-3.26, -3.17, across);
+      e = MathUtils.lerp(lawn, e, MathUtils.smoothstep(t, ee(765), ee(874)));
     }
     return e;
   }
@@ -1000,7 +1204,7 @@
           (p.push(x), (x += x < u - 8 || x > d + 8 ? 8 : 0.32));
         return p;
       },
-      e = t(-20, 34),
+      e = [...t(-20, 34), $a, jt(1040), jt(1040) + 0.12].sort((a, b) => a - b),
       n = t(-50, 4),
       s = new PlaneGeometry(1, 1, e.length - 1, n.length - 1),
       { position: r, uv: o } = s.attributes,
@@ -1105,14 +1309,26 @@
     let h = tn("#263945"),
       f = tn("#1f2123"),
       u = tn("#a4a7a5");
-    for (let d = 0; d <= 4; d++)
-      e(se, (d - 2) * 2.975, 1.22, a - 0.11, 0.19, 2.44, 0.35);
+    e(se, 0, 1.22, a - 0.11, 0.19, 2.44, 0.35);
+    const planting = sd(t);
+    for (const side of [-1, 1]) {
+      const wall = side * (o / 2 + 0.34);
+      e(se, wall, 0, a / 2, 0.68, 0.54, a);
+      for (let row = 0; row < 10; row++) {
+        const depth = (row + 0.5) * a / 10;
+        const height = 1.85 + Pt() * 0.55;
+        planting.crown(wall, 0.27 + height / 2, depth, 1.05, height, 18, 0x527044);
+        planting.crown(wall + side * 0.24, 0.65, depth, 0.92, 0.95, 10, 0x819453);
+      }
+      planting.crown(side * (o / 2 - 0.04), 1, a + 0.15, 0.8, 2, 16, 0x607d46);
+      e(Le, side * 3.025, 2.24, a - 0.2, 5.86, 0.36, 0.16);
+    }
+    planting.finish();
     for (let d = 0; d < 4; d++) {
       let p = (d - 1.5) * 2.975,
         x = 3.58,
         m = tn(["#eee8da", "#384b51", "#ad4931", "#c6cac4"][d]);
       ((m.roughness = 0.23),
-        e(Le, p, 2.24, a - 0.2, 2.79, 0.36, 0.16),
         e(Zn, p, 2.39, a + 0.04, 2.35, 0.05, 0.08),
         s(m, p, 0.62, x, 1.91, 0.72, 4.49));
       let g = new BoxGeometry(1.8, 0.59, 3.14),
@@ -1157,14 +1373,45 @@
       n.push(new Vector3(c, Ai(l, c), l));
     }
     fd(i, n, 2.6, tn("#88857e"));
-    let { box: s, finish: r } = Fr(i),
+    let { box: s, add: addStone, finish: r } = Fr(i),
       o = jt(494);
     (s(Ie, o, -0.08, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
-      s(Ie, -0.21, -0.08, -30.5, 6.18, 0.2, 1),
+      s(Ie, -1.4, -0.08, -30.5, 3.8, 0.2, 1),
       s(Ie, ($a + li(on)) / 2, -3.06 - 0.11, on, li(on) - $a, 0.22, 1.8),
-      s(Ie, od, -3.06 - 0.1, on + 6, 1.4, 0.2, 13.4));
-    for (let c of [ee(322), ee(747)])
-      s(Ie, Oc - 0.75, -3.06 - 0.1, c, 1.5, 0.2, 1.4);
+      s(Ie, od, -3.06 - 0.1, on + 6.5, 1.4, 0.2, 14.4));
+    s(Ie, Oc - 0.75, -3.06 - 0.1, on, 1.5, 0.2, 1.4);
+    s(Ie, jt(1014), -0.12, (Ka + approachTop) / 2, 1.3, 0.24, Ka - approachTop);
+    for (let step = 1; step < approachRisers; step++) {
+      const front = approachTop - step * approachTread;
+      const tread = new BoxGeometry(1.3, 0.32, approachTread);
+      if (step === approachRisers - 1) {
+        const vertices = tread.attributes.position;
+        for (let v = 0; v < vertices.count; v++) {
+          if (vertices.getZ(v) >= 0) continue;
+          const edge = vertices.getX(v) < 0 ? approachLeft : approachRight;
+          vertices.setZ(v, edge.z - front - approachTread / 2 - 0.015);
+        }
+        tread.computeVertexNormals();
+      }
+      addStone(Ie, tread, jt(1014), -approachDrop * step / approachRisers - 0.16,
+        front + approachTread / 2);
+    }
+    const stoneCount = Math.round(gardenPath.getLength() / 0.48);
+    for (let k = 0; k < stoneCount; k++) {
+      const fraction = (k + 0.5) / stoneCount;
+      const point = gardenPath.getPointAt(fraction);
+      const tangent = gardenPath.getTangentAt(fraction);
+      const offset = k % 2 ? 0.085 : -0.085;
+      const x = point.x + tangent.z * offset, z = point.z - tangent.x * offset;
+      const slope = (Ns(x, z - 0.15) - Ns(x, z + 0.15)) / 0.3;
+      const crossSlope = (Ns(x + 0.15, z) - Ns(x - 0.15, z)) / 0.3;
+      const stone = new CylinderGeometry(1, 1.06, 0.09, 7 + k % 3)
+        .scale(0.19 + 0.025 * Math.sin(k), 1, 0.15)
+        .rotateY(k * 2.4)
+        .rotateX(Math.atan(slope))
+        .rotateZ(Math.atan(crossSlope));
+      addStone(Ie, stone, x, Ns(x, z) - 0.015, z);
+    }
     for (let [c, l] of Ds.entries())
       if (c % 12 === 0 && c > 40) {
         let h = l.x + (l.z > -26 ? 2 : 0),
@@ -1193,8 +1440,10 @@
       if (
         h < qe(l) + 1 ||
         (l > jt(-110) && l < jt(1030) && h > ee(-30) && h < ee(885)) ||
+        (l > $a - 0.5 && l < jt(1060) && h > ee(-190) && h < ee(810)) ||
         (l > -6 && l < 15 && h < -24) ||
         (l > 4 && Math.abs(h - on) < 1.7) ||
+        pathSteps.some((point) => Math.hypot(point.x - l, point.z - h) < 1.6) ||
         Ds.some((u) => Math.hypot(u.x - l, u.z - h) < 2.3)
       )
         continue;
@@ -1213,9 +1462,9 @@
     }
     for (let c of [-1, 1])
       for (let l = 0; l < 16; l++) {
-        let h = c < 0 ? jt(-102) - Pt() * 0.15 : jt(lo + 828) + Pt() * 0.15,
+        let h = c < 0 ? jt(-102) - Pt() * 0.15 : jt(1064) + Pt() * 0.15,
           f = ee(486) + l * 0.25;
-        a.crown(h, 0.58, f, 0.74, 0.54 + Pt() * 0.26, 7, 8427851);
+        a.crown(h, c < 0 ? 0.58 : Ns(h, f) + 0.35, f, 0.74, 0.54 + Pt() * 0.26, 7, 8427851);
       }
     for (let [c, l, h] of [
       [-18, -21, 5],
@@ -1230,6 +1479,22 @@
       let l = jt(10) + Pt() * 24.6,
         h = ee(888) + Pt() * 1.29;
       a.crown(l, Ns(l, h) + 0.38, h, 0.74, 0.58 + Pt() * 0.5, 7, 9214301);
+    }
+    for (const [k, point] of pathSteps.entries()) {
+      if (k < 2 || k > 18) continue;
+      const tangent = gardenPath.getTangentAt(k / (pathSteps.length - 1));
+      for (const side of k % 3 === 0 ? [1, -1] : [1]) {
+        const offset = side * (1.05 + Pt() * 0.22);
+        const x = point.x + tangent.z * offset, z = point.z - tangent.x * offset;
+        const height = 0.36 + Pt() * 0.42;
+        a.crown(x, Ns(x, z) + height * 0.43, z, 0.78, height, 10,
+          [0x627847, 0x8c995e, 0x72866c][k % 3]);
+      }
+    }
+    for (let k = 0; k < 9; k++) {
+      const x = Oc - 0.38, z = Ka + 0.35 + k * 0.53;
+      const height = 0.55 + Pt() * 0.45;
+      a.crown(x, Ns(x, z) + height * 0.42, z, 0.82, height, 12, 0x617949);
     }
     return (a.finish(), { line: t });
   }
@@ -1273,14 +1538,14 @@
         oe(163, 2.52, 162),
         oe(635, 2.56, 161),
         oe(807, 2.6, 397),
-        oe(174, 2.5, 389),
+        oe(360, -0.65, 540),
         oe(627, 2.5, 388),
-        oe(lo + 398, 0.19, 659),
-        ...[73, 217, 581, 725].map((T) => oe(T + lo, -3.06 + 2.55, 653)),
-        oe(lo + 29, -3.06 + 2.34, 327),
-        oe(482, -3.06 + 2.46, 321),
-        oe(lo + 776, -3.06 + 2.46, 321),
-        oe(96, -3.06 + 2.5, 500),
+        oe(224.8, 0.19, 659),
+        ...nd.map((T) => oe(T + 73, -3.06 + 2.55, 653)),
+        oe(lo + 29, -3.06 + 2.34, 287),
+        oe(482, -3.06 + 2.46, 281),
+        oe(lo + 776, -3.06 + 2.46, 281),
+        oe(109, -0.8, 578),
         ...[-4.3, -1.45, 1.45, 4.3].map((T) => {
           const [x, z] = Yi(T, 4.8);
           return [x, 2.21, z];
@@ -1363,12 +1628,12 @@
     const siteX = (west + east) / 2, siteZ = (north + south) / 2;
     let u = [
         { eye: [-16.5, 20, 20], target: oe(475, -0.14, 376) },
-        { eye: oe(lo + 403, 2.4, 748), target: oe(lo + 403, 0.65, 352) },
+        { eye: oe(12, 3.8, 860), target: oe(224.8, -0.4, 555) },
         { eye: oe(278, 1.61, 254), target: oe(104, 1.04, 118), room: !0 },
         { eye: oe(495, 1.63, 49), target: oe(410, 1.34, 150), room: !0 },
         { eye: oe(771, 1.58, 342), target: oe(937, 1.07, 415), room: !0 },
         {
-          eye: oe(lo + 540, -3.06 + 1.58, 694),
+          eye: oe(lo + 576, -3.06 + 1.58, 704),
           target: oe(lo + 604, -3.06 + 1.22, 545),
           room: !0,
         },
@@ -1377,8 +1642,8 @@
         { eye: [siteX, 300, siteZ + 10], target: [siteX, 0, siteZ], site: !0 },
         { eye: oe(484, 1.62, 153), target: oe(351, -0.55, 161), room: !0 },
         {
-          eye: oe(lo + 487, -3.06 + 1.62, 315),
-          target: oe(lo + 640, -3.06 + 1.33, 336),
+          eye: oe(lo + 487, -3.06 + 1.62, 275),
+          target: oe(lo + 640, -3.06 + 1.33, 296),
           room: !0,
         },
         { eye: oe(493, 1.64, -119), target: oe(494, 1.32, 28), room: !0 },
