@@ -341,6 +341,71 @@
         M(Be, w, I + 0.89, L, 0.59, 0.13, 0.46),
         g(ue, w, I + 1, L - 6, 0.04, 0.17, 0.055));
     }
+    function kitchen() {
+      const steel = new MeshStandardMaterial({ color: "#adb4b6", metalness: 0.45, roughness: 0.32 });
+      const graphite = tn("#384346");
+      const quartz = Be.clone();
+      quartz.roughness = 0.28;
+
+      // Recess the base behind the drawer fronts and leave room for the sink bowl.
+      u(ue, 585, 4, 747, 28, 0.05, 0.1);
+      u(graphite, 584, 4, 695, 30, 0.51, 0.82);
+      u(graphite, 695, 4, 719, 30, 0.43, 0.66);
+      u(graphite, 719, 4, 748, 30, 0.51, 0.82);
+      u(graphite, 584, 30, 748, 31, 0.51, 0.82);
+      u(quartz, 584, 3, 748, 4, 1.27, 0.62);
+      u(ue, 584, 4, 748, 17, 2.02, 0.88);
+      for (let bay = 0; bay < 6; bay++) {
+        const center = 584 + (bay + 0.5) * 164 / 6;
+        g(Be, center, 2.02, 17.5, 0.672, 0.87, 0.025);
+        for (const y of [0.235, 0.505, 0.775])
+          g(oak, center, y, 31.5, 0.672, 0.253, 0.025);
+      }
+      g(Zn, 666, 1.57, 15, 4.04, 0.02, 0.025);
+      d(584, 4, 695, 33, 0.96, quartz, 0.04);
+      d(719, 4, 748, 33, 0.96, quartz, 0.04);
+      d(695, 4, 719, 12, 0.96, quartz, 0.04);
+      d(695, 29, 719, 33, 0.96, quartz, 0.04);
+      d(695, 12, 719, 29, 0.78, steel, 0.04);
+      for (const x of [695.5, 718.5]) g(steel, x, 0.87, 20.5, 0.025, 0.18, 0.425);
+      for (const z of [12.5, 28.5]) g(steel, 707, 0.87, z, 0.55, 0.18, 0.025);
+      R(ue, 707, 0.782, 20, 0.034, 0.004);
+      R(graphite, 707, 1.13, 9, 0.019, 0.34);
+      g(graphite, 707, 1.3, 14, 0.036, 0.036, 0.28);
+      R(graphite, 707, 1.26, 19, 0.018, 0.08);
+
+      g(screen, 652, 0.97, 19, 0.68, 0.02, 0.52);
+      for (const x of [645, 659])
+        for (const z of [14, 23]) {
+          R(steel, x, 0.982, z, 0.099, 0.004);
+          R(screen, x, 0.985, z, 0.092, 0.004);
+        }
+      g(graphite, 652, 1.54, 15, 0.77, 0.08, 0.55);
+      g(Zn, 652, 1.495, 24, 0.62, 0.01, 0.025);
+
+      // Full-height bank: French-door refrigerator, oven and pantry.
+      u(graphite, 758, 4, 868, 31, 1.23, 2.46);
+      for (const x of [767.5, 786.5]) {
+        g(steel, x, 1.28, 32, 0.464, 1.28, 0.05);
+        g(ue, x, 2.2, 31.5, 0.464, 0.52, 0.025);
+      }
+      for (const x of [775, 779]) g(graphite, x, 1.25, 33.8, 0.028, 0.72, 0.04);
+      g(steel, 777, 0.34, 32, 0.94, 0.56, 0.05);
+      g(graphite, 777, 0.55, 33.8, 0.72, 0.028, 0.04);
+      g(oak, 810, 0.45, 31.5, 0.69, 0.88, 0.025);
+      g(oak, 810, 2, 31.5, 0.69, 0.92, 0.025);
+      g(ue, 810, 1.215, 32, 0.69, 0.63, 0.05);
+      g(screen, 810, 1.16, 33.2, 0.58, 0.39, 0.01);
+      g(steel, 810, 1.37, 34, 0.58, 0.035, 0.05);
+      g(Zn, 810, 1.46, 33.2, 0.1, 0.025, 0.01);
+      for (const x of [835, 857]) g(oak, x, 1.24, 31.5, 0.54, 2.44, 0.025);
+
+      u(ue, 604, 78, 720, 110, 0.05, 0.1);
+      u(graphite, 602, 77, 722, 111, 0.51, 0.82);
+      for (const x of [617, 647, 677, 707])
+        for (const z of [76.5, 111.5]) g(oak, x, 0.51, z, 0.736, 0.81, 0.025);
+      d(600, 75, 724, 113, 0.96, quartz, 0.04);
+    }
     (d(0, 0, 988, vt.north),
       d(0, vt.north, vt.west, vt.south),
       d(vt.east, vt.north, 988, vt.south),
@@ -410,13 +475,8 @@
       g(ue, 7, 1.47, 179, 0.07, 1.03, 2.65),
       u(se, 104, 3, 208, 20, 1.47, 2.94),
       g(ue, 156, 0.65, 21, 1.34, 0.69, 0.07),
-      g(Zn, 156, 0.44, 23, 1.04, 0.08, 0.032),
-      m(584, 4, 748, 32),
-      d(584, 4, 748, 33, 0.98, Ie, 0.08),
-      m(758, 4, 868, 32),
-      d(758, 4, 868, 33, 0.98, Ie, 0.08),
-      m(602, 76, 722, 112),
-      d(600, 75, 724, 113, 0.98, Ie, 0.08));
+      g(Zn, 156, 0.44, 23, 1.04, 0.08, 0.032));
+    kitchen();
     for (let bar = 883; bar < 918; bar += 2)
       g(ue, bar, 1.04, 502, 0.018, 0.018, 0.6);
     for (let w of [634, 690])
@@ -1095,6 +1155,34 @@
     return e;
   }
   var Ns = (i, t) => dd(i, t);
+  function addDrivewayGate(site, start, end, roadY) {
+    const entrance = new Group();
+    entrance.name = "Driveway gate";
+    entrance.position.lerpVectors(start, end, 0.5);
+    entrance.position.y = roadY;
+    entrance.rotation.y = -Math.atan2(end.z - start.z, end.x - start.x);
+    const { box, finish } = Fr(entrance);
+    const wood = Lc.clone();
+    wood.color.set("#b47c51");
+    const halfSpan = start.distanceTo(end) / 2;
+    const leafWidth = halfSpan - 0.3;
+    for (const side of [-1, 1]) {
+      const post = side * halfSpan;
+      box(se, post, 0.6, 0, 0.54, 3, 0.58);
+      box(ue, post, 2.14, 0, 0.62, 0.08, 0.66);
+      box(Zn, post, 1.72, 0.3, 0.055, 0.38, 0.03);
+
+      const center = side * (leafWidth / 2 + 0.015);
+      for (const y of [0.18, 1.82])
+        box(ue, center, y, 0, leafWidth, 0.08, 0.12);
+      for (const edge of [-1, 1])
+        box(ue, center + edge * (leafWidth / 2 - 0.04), 1, 0, 0.08, 1.56, 0.12);
+      for (let row = 0; row < 12; row++)
+        box(wood, center, 0.285 + row * 0.13, 0, leafWidth - 0.16, 0.108, 0.065);
+    }
+    finish();
+    site.add(entrance);
+  }
   function addParcel(site, groundHeight) {
     const points = parcel.map(([x, z]) => new Vector3(x, 0, z));
     const edges = points.map((point, index) =>
@@ -1123,7 +1211,8 @@
           continue;
         const roadLength = Math.hypot(road.x, road.z);
         const halfGap = (ja + 0.25 + halfWidth) * roadLength / Math.abs(denominator);
-        gate = { index, from: center - halfGap, to: center + halfGap };
+        gate = { index, from: center - halfGap, to: center + halfGap,
+          roadY: start.y + road.y * roadFraction + 0.045 };
         break;
       }
     }
@@ -1152,6 +1241,8 @@
         point.y = groundHeight(point.x, point.z) + 0.12;
         outline.push(point);
       }
+      if (index === gate.index)
+        addDrivewayGate(site, centerAt(gate.from), centerAt(gate.to), gate.roadY);
       const runs = index === gate.index ? [[0, gate.from], [gate.to, 1]] : [[0, 1]];
       for (const [from, to] of runs) {
         const steps = Math.ceil(length * (to - from) / 1.5);
@@ -1165,7 +1256,9 @@
           const rightEnd = end.clone().sub(offsetAt(b));
           const ground = [leftStart, rightStart, leftEnd, rightEnd, middle]
             .map(({ x, z }) => groundHeight(x, z));
-          const top = Math.max(ground[4] + 1, ...ground.map((height) => height + 0.72));
+          const top = index === 1 || index === 2
+            ? Math.max(ground[4], Ai(qe(middle.x), middle.x)) + 1.8
+            : Math.max(ground[4] + 1, ...ground.map((height) => height + 0.72));
           const bottom = Math.min(...ground) - 0.26;
           const at = ({ x, z }, y) => [x, y, z];
           const al = at(leftStart, bottom), ar = at(rightStart, bottom);
@@ -1236,7 +1329,7 @@
       }
       return low;
     }
-    return addParcel(i, (x, z) => {
+    function groundHeight(x, z) {
       const column = cellAt(e, x), row = cellAt(n, z);
       const u = (x - e[column]) / (e[column + 1] - e[column]);
       const v = (z - n[row]) / (n[row + 1] - n[row]);
@@ -1245,7 +1338,8 @@
       if (u + v <= 1)
         return (1 - u - v) * r.getY(a) + u * r.getY(a + 1) + v * r.getY(b);
       return (u + v - 1) * r.getY(b + 1) + (1 - v) * r.getY(a + 1) + (1 - u) * r.getY(b);
-    });
+    }
+    return { line: addParcel(i, groundHeight), groundHeight };
   }
   function fd(i, t, e, n) {
     let s = [],
@@ -1363,7 +1457,7 @@
     r();
   }
   function pd(i) {
-    let t = N_(i);
+    const { line, groundHeight } = N_(i);
     U_(i);
     let e = Ie.clone();
     (e.color.set("#b1a996"), fd(i, Ds, ja, e));
@@ -1464,7 +1558,8 @@
       for (let l = 0; l < 16; l++) {
         let h = c < 0 ? jt(-102) - Pt() * 0.15 : jt(1064) + Pt() * 0.15,
           f = ee(486) + l * 0.25;
-        a.crown(h, c < 0 ? 0.58 : Ns(h, f) + 0.35, f, 0.74, 0.54 + Pt() * 0.26, 7, 8427851);
+        const height = 0.54 + Pt() * 0.26;
+        a.crown(h, groundHeight(h, f) + height * 0.4, f, 0.74, height, 7, 8427851);
       }
     for (let [c, l, h] of [
       [-18, -21, 5],
@@ -1496,7 +1591,7 @@
       const height = 0.55 + Pt() * 0.45;
       a.crown(x, Ns(x, z) + height * 0.42, z, 0.82, height, 12, 0x617949);
     }
-    return (a.finish(), { line: t });
+    return (a.finish(), { line });
   }
   var Mn = document.querySelector("canvas"),
     md = document.querySelector("output"),
@@ -1630,6 +1725,7 @@
         { eye: [-16.5, 20, 20], target: oe(475, -0.14, 376) },
         { eye: oe(12, 3.8, 860), target: oe(224.8, -0.4, 555) },
         { eye: oe(278, 1.61, 254), target: oe(104, 1.04, 118), room: !0 },
+        { eye: oe(610, 1.68, 156), target: oe(700, 1.25, 29), room: true },
         { eye: oe(495, 1.63, 49), target: oe(410, 1.34, 150), room: !0 },
         { eye: oe(771, 1.58, 342), target: oe(937, 1.07, 415), room: !0 },
         {
