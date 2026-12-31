@@ -617,18 +617,40 @@
       Y
     );
   }
-  var Jn = [
-    [-55, 250],
-    [35, -35],
-    [25, -38],
-    [-10, -45],
-    [-20, -15],
-    [-35, 25],
-    [-75, 110],
-    [-90, 180],
-    [-110, 225],
-    [-55, 250],
+  // Local metres (east, south), registered near the previous northeast site corner.
+  const parcel = [
+    [-51.899, 255.812],
+    [34.800, -35.080],
+    [24.499, -36.190],
+    [-9.836, -43.962],
+    [-9.836, -38.411],
+    [-19.278, -15.095],
+    [-22.712, -5.103],
+    [-28.720, 7.110],
+    [-28.720, 13.772],
+    [-27.004, 30.426],
+    [-38.163, 52.632],
+    [-45.030, 65.955],
+    [-57.048, 83.719],
+    [-72.499, 111.476],
+    [-72.499, 119.248],
+    [-82.800, 130.350],
+    [-88.809, 147.005],
+    [-82.801, 156.997],
+    [-80.226, 166.990],
+    [-81.084, 182.534],
+    [-83.660, 198.077],
+    [-90.527, 205.849],
+    [-99.970, 209.180],
+    [-101.687, 216.952],
+    [-111.129, 226.944],
   ];
+  const parcelBounds = {
+    west: Math.min(...parcel.map(([x]) => x)),
+    east: Math.max(...parcel.map(([x]) => x)),
+    north: Math.min(...parcel.map(([, z]) => z)),
+    south: Math.max(...parcel.map(([, z]) => z)),
+  };
   function sd(i) {
     let t = Xi(256, (l, h) => {
         for (let f = 0; f < 850; f++) {
@@ -750,12 +772,13 @@
     $a = jt(796),
     od = jt(-60),
     kM = ee(282),
-    [ad, ld] = Jn[3],
-    [C_, P_] = Jn[2],
-    Ei = Math.atan2(P_ - ld, C_ - ad),
-    qe = (i) => ld + (i - ad) * Math.tan(Ei),
+    Ei = Math.atan2(7, 35),
+    qe = (i) => -45 + (i + 10) * Math.tan(Ei),
     ze = 7.5,
+    garageShift = 2.4,
+    garageBack = (x) => qe(x) + garageShift,
     Bc = 6.3,
+    apronDepth = 5.1,
     Ja = 12.4,
     Uc = -7.5,
     ja = 1.7;
@@ -768,20 +791,19 @@
   }
   var Is = Math.cos(Ei),
     Br = Math.sin(Ei);
-  function Yi(i, t) {
-    return [ze + i * Is - t * Br, qe(ze) + i * Br + t * Is];
+  function Yi(i, t, shift = garageShift) {
+    return [ze + i * Is - t * Br, qe(ze) + shift + i * Br + t * Is];
   }
   var Za = (Uc - ze) / Is,
-    [cd, hd] = Jn[1],
-    zc = (Jn[0][0] - cd) / (Jn[0][1] - hd),
+    zc = -90 / 285,
     I_ = (ja + 0.7) * Math.hypot(1, zc),
-    li = (i) => cd + (i - hd) * zc - I_,
+    li = (i) => 35 + (i + 35) * zc - I_,
     on = ee(322),
     zr = -25,
     Ls = Fc(
       [
-        Yi(Za, 0),
-        Yi(Za + 4, 4),
+        Yi(Za, 0, 0),
+        Yi(Za + 4, 4, garageShift / 2),
         Yi(Za + 7, 7),
         Yi(-6.2, 8.85),
         Yi(-3, 9.5),
@@ -832,11 +854,11 @@
       e = MathUtils.lerp(l, e, Math.min(1, c / h));
     }
     let s = i - ze,
-      r = t - qe(ze),
+      r = t - garageBack(ze),
       o = s * Is + r * Br,
       a = r * Is - s * Br;
     if (
-      (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + 6), -0.22, 0.8),
+      (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + apronDepth), -0.22, 0.8),
       n(wi(i, t, jt(0), jt(988), ee(0), ee(282)), -0.22, 0.85),
       n(wi(i, t, jt(730), jt(988), ee(282), ee(483)), -3.06 - 0.23, 1.4),
       n(wi(i, t, jt(-4), jt(800), ee(280), ee(874)), -3.06 - 0.19, 1.7),
@@ -862,6 +884,108 @@
     return e;
   }
   var Ns = (i, t) => dd(i, t);
+  function addParcel(site, groundHeight) {
+    const points = parcel.map(([x, z]) => new Vector3(x, 0, z));
+    const edges = points.map((point, index) =>
+      points[(index + 1) % points.length].clone().sub(point),
+    );
+    const normals = edges.map(({ x, z }) => new Vector3(-z, 0, x).normalize());
+    const halfWidth = 0.22;
+    const corners = normals.map((normal, index) => {
+      const previous = normals[(index + normals.length - 1) % normals.length];
+      return normal.clone().add(previous).multiplyScalar(
+        halfWidth / (1 + normal.dot(previous)),
+      );
+    });
+    const cross = (a, b) => a.x * b.z - a.z * b.x;
+    let gate;
+    for (let roadIndex = 0; roadIndex < 12 && !gate; roadIndex++) {
+      const start = Ls[roadIndex];
+      const road = Ls[roadIndex + 1].clone().sub(start);
+      for (const [index, edge] of edges.entries()) {
+        const denominator = cross(edge, road);
+        if (Math.abs(denominator) < 1e-8) continue;
+        const offset = start.clone().sub(points[index]);
+        const center = cross(offset, road) / denominator;
+        const roadFraction = cross(offset, edge) / denominator;
+        if (center < 0 || center > 1 || roadFraction < 0 || roadFraction > 1)
+          continue;
+        const roadLength = Math.hypot(road.x, road.z);
+        const halfGap = (ja + 0.25 + halfWidth) * roadLength / Math.abs(denominator);
+        gate = { index, from: center - halfGap, to: center + halfGap };
+        break;
+      }
+    }
+    if (!gate || gate.from < 0 || gate.to > 1)
+      throw new Error("Parsel giriş açıklığı yol sınırıyla eşleşmedi.");
+    const gateEdgeLength = edges[gate.index].length();
+    if (gate.from * gateEdgeLength < 2 * halfWidth) gate.from = 0;
+    if ((1 - gate.to) * gateEdgeLength < 2 * halfWidth) gate.to = 1;
+
+    const positions = [], uvs = [], indices = [], outline = [];
+    function face(a, b, c, d, length, height) {
+      const start = positions.length / 3;
+      for (const point of [a, b, c, d]) positions.push(...point);
+      uvs.push(0, 0, length, 0, length, height, 0, height);
+      indices.push(start, start + 1, start + 2, start, start + 2, start + 3);
+    }
+    for (const [index, edge] of edges.entries()) {
+      const length = edge.length();
+      const centerAt = (fraction) => points[index].clone().addScaledVector(edge, fraction);
+      const offsetAt = (fraction) => fraction === 0 ? corners[index]
+        : fraction === 1 ? corners[(index + 1) % points.length]
+          : normals[index].clone().multiplyScalar(halfWidth);
+      const outlineSteps = Math.ceil(length);
+      for (let step = 0; step < outlineSteps; step++) {
+        const point = centerAt(step / outlineSteps);
+        point.y = groundHeight(point.x, point.z) + 0.12;
+        outline.push(point);
+      }
+      const runs = index === gate.index ? [[0, gate.from], [gate.to, 1]] : [[0, 1]];
+      for (const [from, to] of runs) {
+        const steps = Math.ceil(length * (to - from) / 1.5);
+        for (let step = 0; step < steps; step++) {
+          const a = MathUtils.lerp(from, to, step / steps);
+          const b = MathUtils.lerp(from, to, (step + 1) / steps);
+          const start = centerAt(a), end = centerAt(b), middle = centerAt((a + b) / 2);
+          const leftStart = start.clone().add(offsetAt(a));
+          const rightStart = start.clone().sub(offsetAt(a));
+          const leftEnd = end.clone().add(offsetAt(b));
+          const rightEnd = end.clone().sub(offsetAt(b));
+          const ground = [leftStart, rightStart, leftEnd, rightEnd, middle]
+            .map(({ x, z }) => groundHeight(x, z));
+          const top = Math.max(ground[4] + 1, ...ground.map((height) => height + 0.72));
+          const bottom = Math.min(...ground) - 0.26;
+          const at = ({ x, z }, y) => [x, y, z];
+          const al = at(leftStart, bottom), ar = at(rightStart, bottom);
+          const bl = at(leftEnd, bottom), br = at(rightEnd, bottom);
+          const AL = at(leftStart, top), AR = at(rightStart, top);
+          const BL = at(leftEnd, top), BR = at(rightEnd, top);
+          const run = length * (b - a), height = top - bottom, width = 2 * halfWidth;
+          face(al, bl, BL, AL, run, height);
+          face(br, ar, AR, BR, run, height);
+          face(AL, BL, BR, AR, run, width);
+          face(ar, al, AL, AR, width, height);
+          face(bl, br, BR, BL, width, height);
+        }
+      }
+    }
+    const stone = new BufferGeometry();
+    stone.setAttribute("position", new Float32BufferAttribute(positions, 3));
+    stone.setAttribute("uv", new Float32BufferAttribute(uvs, 2));
+    stone.setIndex(indices);
+    stone.computeVertexNormals();
+    const wall = new Mesh(stone, se);
+    wall.name = "Parcel stone wall";
+    wall.castShadow = wall.receiveShadow = true;
+    const line = new LineLoop(
+      new BufferGeometry().setFromPoints(outline),
+      new LineBasicMaterial({ color: 16773035, transparent: true, opacity: 0.8, depthTest: false }),
+    );
+    line.renderOrder = 10;
+    site.add(wall, line);
+    return line;
+  }
   function N_(i) {
     let t = (u, d) => {
         let p = [];
@@ -892,26 +1016,25 @@
     c.vertexColors = !0;
     let l = new Mesh(s, c);
     ((l.receiveShadow = !0), i.add(l));
-    let h = [];
-    for (let u = 1; u < Jn.length; u++) {
-      let [d, p] = Jn[u - 1],
-        [x, m] = Jn[u],
-        g = Math.ceil(Math.hypot(x - d, m - p));
-      for (let M = 0; M < g; M++) {
-        let R = d + ((x - d) * M) / g,
-          T = p + ((m - p) * M) / g;
-        h.push(new Vector3(R, Ns(R, T) + 0.12, T));
+    function cellAt(axis, value) {
+      let low = 0, high = axis.length - 1;
+      while (high - low > 1) {
+        const middle = (low + high) >> 1;
+        if (axis[middle] <= value) low = middle;
+        else high = middle;
       }
+      return low;
     }
-    let f = new LineLoop(
-      new BufferGeometry().setFromPoints(h),
-      new LineBasicMaterial({
-        color: 16773035,
-        transparent: !0,
-        depthTest: !1,
-      }),
-    );
-    return ((f.renderOrder = 10), i.add(f), f);
+    return addParcel(i, (x, z) => {
+      const column = cellAt(e, x), row = cellAt(n, z);
+      const u = (x - e[column]) / (e[column + 1] - e[column]);
+      const v = (z - n[row]) / (n[row + 1] - n[row]);
+      const a = row * e.length + column, b = a + e.length;
+      // Match the two triangles of the rendered terrain cell.
+      if (u + v <= 1)
+        return (1 - u - v) * r.getY(a) + u * r.getY(a + 1) + v * r.getY(b);
+      return (u + v - 1) * r.getY(b + 1) + (1 - v) * r.getY(a + 1) + (1 - u) * r.getY(b);
+    });
   }
   function fd(i, t, e, n) {
     let s = [],
@@ -956,11 +1079,11 @@
   }
   function U_(i) {
     let t = new Group();
-    (t.position.set(ze, 0, qe(ze)), (t.rotation.y = -Ei), i.add(t));
+    (t.position.set(ze, 0, garageBack(ze)), (t.rotation.y = -Ei), i.add(t));
     let { box: e, add: n, cushion: s, finish: r } = Fr(t),
       o = Ja,
       a = Bc;
-    (e(Ie, 0, -0.14, a / 2 + 3, o, 0.28, a + 6),
+    (e(Ie, 0, -0.14, (a + apronDepth) / 2, o, 0.28, a + apronDepth),
       e(se, 0, 1.26, 0.1, o, 2.52, 0.2));
     for (let d of [-1, 1])
       e(se, d * (o / 2 - 0.12), 1.26, a / 2, 0.24, 2.52, a);
@@ -969,7 +1092,7 @@
       l = c.attributes.position;
     for (let d = 0; d < l.count; d++) {
       let p = ze + l.getX(d) * Math.cos(Ei);
-      l.setY(d, l.getY(d) > 0 ? Math.max(2.74, Ai(qe(p), p)) : 2.62);
+      l.setY(d, l.getY(d) > 0 ? Math.max(2.74, Ai(garageBack(p), p)) : 2.62);
     }
     (c.computeVertexNormals(), n(Nr, c, 0, 0, a / 2));
     let h = tn("#263945"),
@@ -1029,9 +1152,8 @@
     fd(i, n, 2.6, tn("#88857e"));
     let { box: s, finish: r } = Fr(i),
       o = jt(494);
-    (s(Ie, o, -0.1, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
-      s(Ie, -0.21, -0.11, -30, 6.18, 0.2, 2),
-      s(Ie, 1.79, -0.105, -31.91, 2, 0.21, 2.1),
+    (s(Ie, o, -0.08, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
+      s(Ie, -0.21, -0.08, -30.5, 6.18, 0.2, 1),
       s(Ie, ($a + li(on)) / 2, -3.06 - 0.11, on, li(on) - $a, 0.22, 1.8),
       s(Ie, od, -3.06 - 0.1, on + 6, 1.4, 0.2, 13.4));
     for (let c of [ee(322), ee(747)])
@@ -1151,11 +1273,10 @@
         oe(29, -3.06 + 2.34, 327),
         oe(482, -3.06 + 2.46, 321),
         oe(776, -3.06 + 2.46, 321),
-        ...[-4.3, -1.45, 1.45, 4.3].map((T) => [
-          ze + T,
-          2.21,
-          qe(ze + T) + 4.8,
-        ]),
+        ...[-4.3, -1.45, 1.45, 4.3].map((T) => {
+          const [x, z] = Yi(T, 4.8);
+          return [x, 2.21, z];
+        }),
       ].map((T) => {
         let A = new PointLight(16758375, 0, 7);
         return (A.position.set(...T), t.add(A), A);
@@ -1230,6 +1351,8 @@
         S.waterColor.value.set(A.water),
         (i.shadowMap.needsUpdate = !0));
     }
+    const { west, east, north, south } = parcelBounds;
+    const siteX = (west + east) / 2, siteZ = (north + south) / 2;
     let u = [
         { eye: [-24, 20, 20], target: oe(475, -0.14, 376) },
         { eye: oe(403, 2.4, 748), target: oe(403, 0.65, 352) },
@@ -1241,9 +1364,9 @@
           target: oe(604, -3.06 + 1.22, 545),
           room: !0,
         },
-        { eye: [20, 5, qe(ze) + 17], target: [ze, 1.1, qe(ze) + 4] },
+        { eye: [20, 5, garageBack(ze) + 17], target: [ze, 1.1, garageBack(ze) + 4] },
         { eye: [31, 26, -2], target: [8, -0.4, -22] },
-        { eye: [-38, 292, 129], target: [-38, 0, 120], site: !0 },
+        { eye: [siteX, 300, siteZ + 10], target: [siteX, 0, siteZ], site: !0 },
         { eye: oe(484, 1.62, 153), target: oe(351, -0.55, 161), room: !0 },
         {
           eye: oe(487, -3.06 + 1.62, 315),
