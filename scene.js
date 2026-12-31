@@ -775,10 +775,7 @@
     Ei = Math.atan2(7, 35),
     qe = (i) => -45 + (i + 10) * Math.tan(Ei),
     ze = 7.5,
-    garageShift = 2.4,
-    garageBack = (x) => qe(x) + garageShift,
     Bc = 6.3,
-    apronDepth = 5.1,
     Ja = 12.4,
     Uc = -7.5,
     ja = 1.7;
@@ -791,8 +788,8 @@
   }
   var Is = Math.cos(Ei),
     Br = Math.sin(Ei);
-  function Yi(i, t, shift = garageShift) {
-    return [ze + i * Is - t * Br, qe(ze) + shift + i * Br + t * Is];
+  function Yi(i, t) {
+    return [ze + i * Is - t * Br, qe(ze) + i * Br + t * Is];
   }
   var Za = (Uc - ze) / Is,
     zc = -90 / 285,
@@ -802,8 +799,8 @@
     zr = -25,
     Ls = Fc(
       [
-        Yi(Za, 0, 0),
-        Yi(Za + 4, 4, garageShift / 2),
+        Yi(Za, 0),
+        Yi(Za + 4, 4),
         Yi(Za + 7, 7),
         Yi(-6.2, 8.85),
         Yi(-3, 9.5),
@@ -854,11 +851,11 @@
       e = MathUtils.lerp(l, e, Math.min(1, c / h));
     }
     let s = i - ze,
-      r = t - garageBack(ze),
+      r = t - qe(ze),
       o = s * Is + r * Br,
       a = r * Is - s * Br;
     if (
-      (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + apronDepth), -0.22, 0.8),
+      (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + 6), -0.22, 0.8),
       n(wi(i, t, jt(0), jt(988), ee(0), ee(282)), -0.22, 0.85),
       n(wi(i, t, jt(730), jt(988), ee(282), ee(483)), -3.06 - 0.23, 1.4),
       n(wi(i, t, jt(-4), jt(800), ee(280), ee(874)), -3.06 - 0.19, 1.7),
@@ -1079,11 +1076,11 @@
   }
   function U_(i) {
     let t = new Group();
-    (t.position.set(ze, 0, garageBack(ze)), (t.rotation.y = -Ei), i.add(t));
+    (t.position.set(ze, 0, qe(ze)), (t.rotation.y = -Ei), i.add(t));
     let { box: e, add: n, cushion: s, finish: r } = Fr(t),
       o = Ja,
       a = Bc;
-    (e(Ie, 0, -0.14, (a + apronDepth) / 2, o, 0.28, a + apronDepth),
+    (e(Ie, 0, -0.14, a / 2 + 3, o, 0.28, a + 6),
       e(se, 0, 1.26, 0.1, o, 2.52, 0.2));
     for (let d of [-1, 1])
       e(se, d * (o / 2 - 0.12), 1.26, a / 2, 0.24, 2.52, a);
@@ -1092,7 +1089,7 @@
       l = c.attributes.position;
     for (let d = 0; d < l.count; d++) {
       let p = ze + l.getX(d) * Math.cos(Ei);
-      l.setY(d, l.getY(d) > 0 ? Math.max(2.74, Ai(garageBack(p), p)) : 2.62);
+      l.setY(d, l.getY(d) > 0 ? Math.max(2.74, Ai(qe(p), p)) : 2.62);
     }
     (c.computeVertexNormals(), n(Nr, c, 0, 0, a / 2));
     let h = tn("#263945"),
@@ -1152,8 +1149,9 @@
     fd(i, n, 2.6, tn("#88857e"));
     let { box: s, finish: r } = Fr(i),
       o = jt(494);
-    (s(Ie, o, -0.08, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
-      s(Ie, -0.21, -0.08, -30.5, 6.18, 0.2, 1),
+    (s(Ie, o, -0.1, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
+      s(Ie, -0.21, -0.11, -30, 6.18, 0.2, 2),
+      s(Ie, 1.79, -0.105, -31.91, 2, 0.21, 2.1),
       s(Ie, ($a + li(on)) / 2, -3.06 - 0.11, on, li(on) - $a, 0.22, 1.8),
       s(Ie, od, -3.06 - 0.1, on + 6, 1.4, 0.2, 13.4));
     for (let c of [ee(322), ee(747)])
@@ -1273,10 +1271,11 @@
         oe(29, -3.06 + 2.34, 327),
         oe(482, -3.06 + 2.46, 321),
         oe(776, -3.06 + 2.46, 321),
-        ...[-4.3, -1.45, 1.45, 4.3].map((T) => {
-          const [x, z] = Yi(T, 4.8);
-          return [x, 2.21, z];
-        }),
+        ...[-4.3, -1.45, 1.45, 4.3].map((T) => [
+          ze + T,
+          2.21,
+          qe(ze + T) + 4.8,
+        ]),
       ].map((T) => {
         let A = new PointLight(16758375, 0, 7);
         return (A.position.set(...T), t.add(A), A);
@@ -1364,7 +1363,7 @@
           target: oe(604, -3.06 + 1.22, 545),
           room: !0,
         },
-        { eye: [20, 5, garageBack(ze) + 17], target: [ze, 1.1, garageBack(ze) + 4] },
+        { eye: [20, 5, qe(ze) + 17], target: [ze, 1.1, qe(ze) + 4] },
         { eye: [31, 26, -2], target: [8, -0.4, -22] },
         { eye: [siteX, 300, siteZ + 10], target: [siteX, 0, siteZ], site: !0 },
         { eye: oe(484, 1.62, 153), target: oe(351, -0.55, 161), room: !0 },
