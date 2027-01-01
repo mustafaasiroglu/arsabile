@@ -41,7 +41,7 @@
     <h1>Yamaç evi</h1>
     <p>Dışarıda sürükleyerek döndürün, sağ tuşla kaydırın, tekerlek veya iki parmakla yaklaşın. İçeride sürükleyerek çevreye bakın. Sahneye tıklayıp W A S D ile yatay hareket edin. ↺ seçilen bakışa döner.</p>
     <p>3B parsel sınırı, orijinal parsel poligonundan yerel metre koordinatlarına çevrilmiştir. Kuzey kenarındaki göreli kotlar 336 ada 29 parselin NASA SRTM (30 m) verisine göre düzenlenmiştir. Yapı kotları ve çevre temsilidir. Ölçülmüş arazi modeli veya uygulama projesi değildir.</p>
-    <p>Üst kat ±0,00; alt kat −3,06. Kat planları ve kuzey–güney kesiti için 2B planları açın. İç mekân ölçüleri Etüt 17’den alınmıştır; çatı, cephe, korkuluk ve peyzaj konsept düzeyinde yorumlanmıştır.</p>
+    <p>Üst kat ±0,00; alt kat −3,06. Kat planları ve kuzey–güney kesiti için 2B planları açın. İç mekân ölçüleri Etüt 17’den uyarlanmıştır; çatı, cephe, korkuluk ve peyzaj konsept düzeyinde yorumlanmıştır.</p>
   </dialog>
   </main>
 <main class="plan-view" id="plan-view" hidden>
@@ -64,11 +64,12 @@
     <g id="flight">
       <path d="M0 0H52 M0 11.6H52 M0 23.2H52 M0 34.8H52 M0 46.4H52 M0 58H52 M0 69.6H52 M0 81.2H52 M0 92.8H52"/>
     </g>
-    <g id="stair" transform="translate(310 242) rotate(-90)">
-      <path class="wood" d="M0 144.8V0H108V144.8Z"/>
-      <use href="#flight" y="52"/><use href="#flight" x="56" y="52"/>
-      <path d="M52 144.8V52H56V144.8"/>
-      <text x="54" y="17">−1,53</text>
+    <path id="inner-flight" d="M0 0H44 M0 10.8H44 M0 21.6H44 M0 32.4H44 M0 43.2H44 M0 54H44 M0 64.8H44 M0 75.6H44 M0 86.4H44"/>
+    <g id="stair">
+      <path class="wood" d="M234 151.6H278V238H364.4V282H234Z"/>
+      <use href="#inner-flight" x="234" y="151.6"/>
+      <use href="#inner-flight" transform="translate(278 282) rotate(-90)"/>
+      <text x="256" y="277" style="font-size:11px">−1,53</text>
     </g>
     <g id="seats" class="soft">
       <rect width="20" height="20" rx="4"/>
@@ -87,15 +88,17 @@
       <rect x="60" y="5" width="16" height="30" rx="4" fill="var(--cp-surface)"/>
     </g>
       <rect id="pool" x="144.8" y="458" width="160" height="320"/>
-      <g id="outside-stairs" transform="translate(0 302)">
-        <path class="wood" d="M0 0H144.8V52H52V144.8H0Z"/>
-        <use href="#flight" transform="translate(52 52) rotate(-90)"/>
-        <use href="#flight" y="52"/>
-        <path class="route" d="M141 26H26V141"/>
+      <g id="outside-stairs" transform="translate(80 426)">
+        <rect class="wood" width="56" height="197.2"/>
+        <g transform="scale(1.076923 1)">
+          <use href="#flight"/><use href="#flight" y="104.4"/>
+        </g>
+        <path class="route" d="M28 4V191"/>
+        <text transform="translate(-14 100) rotate(-90)">1,40 × 4,93 m · 18 rıht</text>
       </g>
     <g id="suite">
       <path class="water" d="M46 0H144V98H46Z"/>
-      <path class="wall" d="M0 392V0H6 M42 0H144V392 M46 0V48 M46 84V98H144"/>
+      <path class="wall" d="M0 364V0H6 M42 0H144V364 M46 0V48 M46 84V98H144"/>
       <path d="M6 0V36A36 36 0 0 0 42 0 M46 48H82A36 36 0 0 1 46 84"/>
       <text x="96" y="33">Banyo</text>
       <rect class="wood" x="48" y="101" width="92" height="24"/>
@@ -104,10 +107,10 @@
       <text transform="translate(21 192) rotate(-90)">TV</text>
       <text x="94" y="118">Dolap</text>
       <rect class="soft" x="51" y="156" width="80" height="72" rx="4"/>
-      <path d="M112 160V224M112 192H131M0 392H144M0 387H144"/>
-      <g transform="translate(0 40)">
+      <path d="M112 160V224M112 192H131M0 364H144M0 359H144"/>
       <path d="M141 144H131 M141 242H131"/>
       <circle cx="131" cy="144" r="1.5"/><circle cx="131" cy="242" r="1.5"/>
+      <g transform="translate(0 12)">
       <rect class="soft" x="103" y="261" width="37" height="64" rx="5"/>
       <path d="M132 266V320M104 293H132 M104 266H139 M104 320H139"/>
       <rect class="wood" x="4" y="269" width="24" height="48"/>
@@ -119,97 +122,96 @@
   </defs>
 </svg>
 <section id="upper">
-  <p><b>±0,00 · Havuz terası.</b> Havuzun batı ve güney kenarları boyunca kesintisiz sonsuzluk taşması var.</p>
+  <p><b>±0,00 · 16,00 m cephe.</b> Salon camı, iç merdivenin güney kenarı ve alt holün kuzey duvarı aynı aksta. Havuz batı ve güneyden taşmalı.</p>
   <div class="sheet">
-    <svg viewBox="-36 -80 1160 890" role="img" aria-label="Üst kat, havuz ve dış merdivenler, kuzey yukarıda">
-      <path d="M0 -42H988 M0 -49V-35 M494 -49V-35 M988 -49V-35"/>
-      <text x="247" y="-51">12,35 m</text><text x="741" y="-51">12,35 m</text>
-      <text x="494" y="-16" class="key">ANA GİRİŞ</text><text x="955" y="-10">K ↑</text>
-      <path class="soft" d="M144.8 302H730V482H988V714H328.8V458H144.8Z"/>
-      <path class="wood" d="M988 -70H1040V534H682V458H730V482H988Z"/>
-      <path class="route" d="M1014 -60V508H944"/>
-      <text transform="translate(1070 240) rotate(-90)">Üst bahçe girişi · 1,30 m</text>
-      <path d="M1040 530H988V534"/>
-      <text transform="translate(370 558) rotate(-90)">Üst bahçe</text>
-      <rect x="144.8" y="302" width="585.2" height="156" fill="var(--cp-bg)"/>
+    <svg viewBox="-66 -90 1000 900" role="img" aria-label="Üst kat, havuz ve düz dış merdiven, kuzey yukarıda">
+      <path d="M0 -42H640 M0 -50V-34 M320 -50V-34 M640 -50V-34 M-30 32V282 M-38 32H-22 M-38 282H-22"/>
+      <text x="320" y="-65" class="key">16,00 m</text>
+      <text x="160" y="-18">8,00 m</text><text x="480" y="-18">8,00 m</text>
+      <text transform="translate(-40 157) rotate(-90)">6,25 m</text>
+      <text x="320" y="13" class="key">ANA GİRİŞ</text><text x="626" y="6">K ↑</text>
+      <path class="soft" d="M144.8 282H448V442H880.8V714H328.8V458H144.8Z"/>
+      <path class="wood" d="M828.8 -70H880.8V494H448V442H640V32H828.8Z"/>
+      <path class="route" d="M854.8 -60V468H640"/>
+      <text transform="translate(910 240) rotate(-90)">Üst bahçe girişi · 1,30 m</text>
+      <path d="M663 282V442 M656 282H670 M656 442H670"/>
+      <text transform="translate(682 362) rotate(-90)">4,00 m</text>
+      <path d="M448 510H640 M448 504V516 M640 504V516"/>
+      <text x="544" y="529">4,80 m</text>
+      <path d="M80 282H448V458H144.8V426H80Z" fill="var(--cp-bg)"/>
       <path fill="var(--cp-surface)" d="M144.8 458V434H328.8V778H304.8V458Z"/>
       <use href="#pool" class="water"/>
       <path stroke="var(--cp-accent)" stroke-width="4" d="M144.8 458V778H304.8"/>
       <use href="#outside-stairs"/>
       <text x="224.8" y="600">Taşmalı havuz</text><text x="224.8" y="624">4 × 8 m</text>
-      <path class="wood" d="M75 490H142V666H75Z M77.5 490V666 M86.5 490V666 M95.5 490V666 M104.5 490V666 M113.5 490V666 M122.5 490V666 M131.5 490V666 M140.5 490V666"/>
-      <text transform="translate(52 578) rotate(-90)">Ahşap pergola</text>
-      <text x="829" y="636">Üst bahçe</text>
+      <text x="108" y="646">−3,06</text>
+      <text x="760" y="636">Üst bahçe</text>
       <g class="soft">
         <rect x="419" y="547" width="42" height="86" rx="4"/>
         <rect x="467" y="547" width="42" height="86" rx="4"/>
         <rect x="551" y="547" width="42" height="86" rx="4"/>
         <rect x="599" y="547" width="42" height="86" rx="4"/>
       </g>
-      <rect class="wood" x="868" y="485" width="64" height="33"/>
-      <rect x="882" y="490" width="36" height="24"/>
-      <path d="M888 490V514 M894 490V514 M900 490V514 M906 490V514 M912 490V514"/>
-      <text x="900" y="539">Barbekü</text>
-      <text x="424" y="375">Veranda</text><text x="424" y="395">3,90 m</text>
-      <use href="#table" x="562" y="360"/>
-      <path class="wall" d="M0 252V0H464 M524 0H988V482H865 M750 482H730V302 M876 0V38 M876 78V122H988"/>
-      <path d="M0 252V302 M5 252V297 M0 252H5"/>
-      <path d="M464 0V60A60 60 0 0 0 524 0 M0 302H452 M536 302H730 M0 297H452 M536 297H730"/>
-      <path class="wall" d="M324 0V54H374 M410 54H416V0"/>
-      <path d="M374 54H410 M338 59H374" stroke-width="2"/>
-      <text x="370" y="33">Teknik oda</text>
-      <path class="wood" d="M297 4H321V60H371V80H297Z M419 4H443V80H419Z"/>
-      <text transform="translate(436 42) rotate(-90)">Vestiyer</text>
-      <text x="334" y="74" style="font-size:12px">Ayakkabılık</text>
-      <text x="494" y="91">Antre</text>
-      <path class="route" stroke-dasharray="7 5" d="M494 106V322L522 382V440"/>
-      <path class="wood" d="M104 3H208V20H104Z M4 113H27V252H4Z M101 144H154V221H101Z"/>
-      <path class="soft" d="M69 94H262V270H69V232H220V132H69Z M72 42H112V80H72Z M200 42H240V80H200Z"/>
-      <text x="156" y="36">Şömine</text><text x="166" y="118">Salon</text><text x="16" y="188">TV</text>
+      <rect class="wood" x="544" y="445" width="64" height="33"/>
+      <path d="M558 450H594V474H558Z M564 450V474 M570 450V474 M576 450V474 M582 450V474 M588 450V474"/>
+      <text x="576" y="491">Barbekü</text>
+      <text x="142" y="349">Veranda</text><text x="142" y="369">4,40 m</text>
+      <use href="#table" x="286" y="350"/>
+      <path class="wall" d="M0 232V32H294 M346 32H640V442H550 M464 442H448V282 M558 32V38 M558 78V116H640"/>
+      <path d="M0 232V282H166 M5 232V277H166 M0 232H5 M294 32H346 M294 36H346 M230 282H448 M230 277H448"/>
+      <rect class="wood" x="222" y="36" width="64" height="16"/>
+      <text x="254" y="70">Ayakkabılık</text>
+      <text x="320" y="79">Antre</text>
+      <path class="route" stroke-dasharray="7 5" d="M320 88V117H198V407"/>
+      <path class="wood" d="M4 104H25V232H4Z M68 147H110V199H68Z"/>
+      <path class="soft" d="M46 100H164V222H130V134H46Z M48 48H82V80H48Z M134 48H168V80H134Z"/>
+      <text x="105" y="122">Salon</text><text x="15" y="172">TV</text>
       <use href="#stair"/>
-      <path class="wall" d="M454.8 190V242H310V134H454.8"/>
-      <path class="route" d="M473 160H344V216H446"/>
-      <text class="key" x="474" y="150">İniş</text>
-      <path class="wood" d="M584 4H748V33H584Z M758 4H868V32H758Z M600 75H724V113H600Z"/>
-      <path d="M638 9H666V29H638Z M695 12H719V29H695Z M707 8V19 M796 4V32 M824 4V32 M846 4V32 M777 28V32"/>
-      <circle cx="645" cy="14" r="3.6"/><circle cx="659" cy="14" r="3.6"/>
-      <circle cx="645" cy="23" r="3.6"/><circle cx="659" cy="23" r="3.6"/>
-      <text x="662" y="58">Mutfak</text><text x="662" y="99">Ada</text>
-      <text x="777" y="51">Buzdolabı</text><text x="810" y="22" style="font-size:11px">Fırın</text>
-      <use href="#table" x="602" y="184"/>
-      <text x="922" y="94">Kiler / depo</text>
-      <path d="M876 38H916A40 40 0 0 1 876 78"/>
-      <path class="wood" d="M880 4H984V118H966V22H880Z"/>
-      <rect class="wood" x="758" y="4" width="110" height="28"/>
-      <text x="813" y="23">Kahve / servis</text>
-      <g transform="translate(0 -60)">
-      <rect class="water" x="876" y="182" width="112" height="180"/>
-      <path class="wall" d="M876 182V254 M876 294V362 M730 362H812 M852 362H988"/>
-      <text x="932" y="247">Ortak</text><text x="932" y="267">banyo</text>
-      <text x="834" y="280">Hol</text>
-      <path d="M852 362V402A40 40 0 0 1 812 362 M750 542H865 M750 537H865"/>
-      <use href="#bed" x="900" y="380"/><use href="#bed" x="900" y="470"/>
-      <rect class="wood" x="734" y="365" width="74" height="24"/>
-      <text x="771" y="382">Dolap</text>
-      <rect class="wood" x="766" y="509" width="84" height="26"/>
-      <rect class="soft" x="798" y="484" width="20" height="20" rx="5"/>
-      <text x="808" y="527">Çalışma</text>
-      <rect class="soft" x="743" y="430" width="38" height="38" rx="10"/>
-      <path d="M749 461V437H775V461"/>
-      <text x="762" y="486">Berjer</text>
-      <text x="852" y="454">Misafir odası</text>
-      </g>
+      <path class="wall" d="M234 282V151.6 M278 151.6V238H364.4V282"/>
+      <path class="route" d="M256 156V260H357"/>
+      <text class="key" x="256" y="144">İniş</text>
+      <text transform="translate(302 198) rotate(-90)">1,10 m</text>
+      <text x="319" y="227" style="font-size:12px">27 cm</text>
+      <path class="wood" d="M354 36H491V65H354Z M526 84H554V190H524V150H526Z M378 107H458V139H378Z"/>
+      <path d="M408 41H436V61H408Z M465 44H489V61H465Z M477 40V51 M526 122H554 M526 150H554"/>
+      <circle cx="415" cy="46" r="3.6"/><circle cx="429" cy="46" r="3.6"/>
+      <circle cx="415" cy="55" r="3.6"/><circle cx="429" cy="55" r="3.6"/>
+      <text x="418" y="90">L mutfak</text>
+      <text x="418" y="120" style="font-size:12px">Ada</text>
+      <text x="418" y="134" style="font-size:11px">2,00 × 0,80</text>
+      <text transform="translate(513 108) rotate(-90)" style="font-size:11px">Buzdolabı</text>
+      <text x="540" y="141" style="font-size:11px">Fırın</text>
+      <rect class="wood" x="406" y="192" width="88" height="40" rx="4"/>
+      <path class="soft" d="M410 166h20v20h-20Z M440 166h20v20h-20Z M470 166h20v20h-20Z M410 238h20v20h-20Z M440 238h20v20h-20Z M470 238h20v20h-20Z"/>
+      <text x="450" y="217" style="font-size:12px">6 kişilik masa</text>
+      <text x="592" y="91">Kiler</text>
+      <path d="M558 38H598A40 40 0 0 1 558 78"/>
+      <path class="wood" d="M620 36H636V112H562V96H620Z"/>
+      <rect class="water" x="558" y="116" width="82" height="166"/>
+      <path class="wall" d="M558 116V198 M558 236V282 M448 282H508 M546 282H640"/>
+      <text x="599" y="179">Ortak</text><text x="599" y="197">banyo</text>
+      <text x="599" y="222" style="font-size:12px">2,05 × 4,15</text>
+      <text x="531" y="251">Hol</text>
+      <path d="M546 282V320A38 38 0 0 1 508 282 M464 442H550 M464 437H550"/>
+      <use href="#bed" x="552" y="296"/><use href="#bed" x="552" y="384"/>
+      <rect class="wood" x="452" y="286" width="52" height="24"/>
+      <text x="478" y="303">Dolap</text>
+      <rect class="wood" x="466" y="410" width="72" height="25"/>
+      <rect class="soft" x="492" y="384" width="20" height="20" rx="5"/>
+      <text x="502" y="427">Çalışma</text>
+      <rect class="soft" x="458" y="338" width="34" height="32" rx="8"/>
+      <text x="561" y="360">Misafir odası</text>
     </svg>
   </div>
 </section>
 <section id="lower" hidden>
-  <p><b>−3,06 · Alt veranda.</b> Batıdaki yürüyüş yolunun sonunda 12 rıhtlı merdiven −5,10 kotundaki bahçeye iner.</p>
+  <p><b>−3,06 · Alt kat.</b> Dört süit havuzun doğu duvarından başlar. Havuz teknik odasına holden girilir.</p>
   <div class="sheet">
-    <svg viewBox="-124 90 1244 960" role="img" aria-label="Alt kat, batı verandası ve bahçe merdiveni, kuzey yukarıda">
-      <text x="960" y="135">K ↑</text>
-      <rect class="soft" x="0" y="714" width="988" height="160"/>
-      <text x="494" y="836">Alt bahçe −3,06</text>
-      <path class="wood" d="M-88 254H0V310H-32V830H-88Z"/>
+    <svg viewBox="-124 80 1120 970" role="img" aria-label="Alt kat, havuz yanı merdiveni ve bahçe, kuzey yukarıda">
+      <text x="850" y="135">K ↑</text>
+      <rect class="soft" x="0" y="714" width="880.8" height="160"/>
+      <text x="440" y="836">Alt bahçe −3,06</text>
+      <path class="wood" d="M-88 288H0V344H-32V830H-88Z"/>
       <g transform="translate(-88 830)">
         <rect width="56" height="183.6"/>
         <use href="#flight" transform="scale(1.076923 1)"/>
@@ -218,39 +220,34 @@
       </g>
       <rect class="soft" x="-32" y="957.6" width="176" height="56"/>
       <text x="56" y="990">Bahçe −5,10</text>
-      <rect class="soft" x="0" y="242" width="192" height="472"/>
-      <path class="wood" d="M-32 458H144.8V810H-32Z"/>
-      <path class="wood" d="M988 714H304.8V778H144.8V810H90.8V832H358.8V765H988Z"/>
-      <text x="660" y="745">Alt verandaya giden yürüyüş yolu</text>
-      <rect x="75" y="490" width="66.8" height="176" stroke-dasharray="5 4"/>
-      <path class="soft" d="M104 518H142V638H104Z M54 506H90V542H54Z M54 614H90V650H54Z"/>
-      <path d="M133 518V638 M54 513H90 M54 643H90"/>
-      <rect class="wood" x="58" y="556" width="28" height="44" rx="3"/>
-      <text x="72" y="686">Alt veranda</text>
+      <path class="wood" d="M80 623.2H136V778H304.8V714H880.8V765H358.8V832H-32V778H80Z"/>
+      <text x="602" y="745">Bahçe yolu · 1,28 m</text>
+      <path class="wood" d="M0 282H234V238H416.4V282H880.8V350H0Z"/>
       <use href="#stair"/>
-      <g transform="translate(0 -40)">
-      <rect class="wood" x="192" y="282" width="796" height="80"/>
-      <path class="wood" d="M454.8 282V226H514.8V282"/>
-      <path class="wall" d="M0 282H454.8 M310 282V174H454.8V226H514.8V282H988V298 M988 346V362 M192 282V298 M192 346V362"/>
-      <path d="M190 298V346H194V298Z M986 298V346H990V298Z M192 298H144A48 48 0 0 0 192 346 M988 298H1036A48 48 0 0 1 988 346"/>
-      <path class="route" d="M485 302V256H344V200H446"/>
-      <text x="485" y="325" class="key">Çıkış</text>
-      <text x="365" y="327">Hol · 2,00 m</text><text x="1072" y="327">Alt giriş ←</text>
-      <text x="237" y="327">Cam kapı</text><text x="943" y="327">Cam kapı</text>
-      </g>
-      <text x="94" y="284">Veranda ←</text>
+      <path class="wall" d="M0 282H234V151.6H278V238H416.4V282H880.8V292 M880.8 340V350 M192 282V292 M192 340V350"/>
+      <path d="M190 292V340H194V292Z M878.8 292V340H882.8V292Z M192 292H144A48 48 0 0 0 192 340 M880.8 292H928.8A48 48 0 0 1 880.8 340"/>
+      <path class="route" d="M390 314V260H256V156"/>
+      <text x="435" y="317" class="key">Çıkış</text>
+      <text x="600" y="321">Hol · 1,70 m</text><text x="942" y="275">Alt giriş ←</text>
+      <text x="237" y="321">Cam kapı</text><text x="836" y="321">Cam kapı</text>
+      <text x="77" y="321">← Bahçe yolu</text>
       <use href="#pool" fill="var(--cp-highlight)" stroke-width="5"/>
       <use href="#outside-stairs"/>
-      <text x="224.8" y="600">Havuz haznesi</text>
-      <path class="wall" d="M192 322H212 M252 322H412 M192 322V458 M144.8 458H330 M370 458H412"/>
-      <text x="302" y="410">Servis alanı</text>
-      <path class="wall" d="M304.8 458V714H412"/>
-      <path d="M330 458V498A40 40 0 0 0 370 458"/>
-      <text transform="translate(358 586) rotate(-90)">Havuz teknik odası</text>
-      <use href="#suite" x="412" y="322"/><use href="#suite" x="556" y="322"/>
-      <use href="#suite" x="700" y="322"/><use href="#suite" x="844" y="322"/>
-      <text x="484" y="467">Süit 01</text><text x="628" y="467">Süit 02</text>
-      <text x="772" y="467">Süit 03</text><text x="916" y="467">Süit 04</text>
+      <text x="224.8" y="600">Havuz haznesi</text><text x="224.8" y="620">4,00 × 8,00 m</text>
+      <path class="wall" d="M192 350H212 M252 350H304.8 M192 350V458 M144.8 458H304.8V350"/>
+      <path d="M212 350V390A40 40 0 0 0 252 350"/>
+      <rect class="wood" x="196" y="396" width="26" height="48"/>
+      <circle cx="245" cy="432" r="11.6"/><circle cx="280" cy="432" r="11.6"/>
+      <text x="262" y="389">Havuz</text><text x="262" y="406" style="font-size:12px">teknik odası</text>
+      <use href="#suite" x="304.8" y="350"/><use href="#suite" x="448.8" y="350"/>
+      <use href="#suite" x="592.8" y="350"/><use href="#suite" x="736.8" y="350"/>
+      <text x="377" y="495">Süit 01</text><text x="521" y="495">Süit 02</text>
+      <text x="665" y="495">Süit 03</text><text x="809" y="495">Süit 04</text>
+      <path d="M304.8 897H880.8 M304.8 890V904 M448.8 890V904 M592.8 890V904 M736.8 890V904 M880.8 890V904 M913 350V714 M906 350H920 M906 714H920"/>
+      <text x="377" y="921">3,60 m</text><text x="521" y="921">3,60 m</text>
+      <text x="665" y="921">3,60 m</text><text x="809" y="921">3,60 m</text>
+      <text transform="translate(936 532) rotate(-90)">9,10 m</text>
+      <text x="592.8" y="957" class="key">Süit cephesi · 14,40 m</text>
     </svg>
   </div>
 </section>
@@ -261,17 +258,19 @@
       <!-- 18 units per metre; x = 800 + 18z, y = 190 - 18h. -->
       <text class="key" x="80" y="38">← KUZEY</text>
       <text class="key" x="980" y="38">GÜNEY →</text>
-      <path class="soft" d="M24 130L96 144V190H449V245.08H714L771.4 281.8H865L1036 339V359H24Z"/>
-      <path stroke="var(--cp-success)" stroke-width="3" d="M24 130L96 144H208 M476 190H662 M662 245.08H714 M771.4 281.8H865L1036 339"/>
+      <path class="soft" d="M24 130L96 144V190H408.32V245.08H714L771.4 281.8H865L1036 339V359H24Z"/>
+      <path stroke="var(--cp-success)" stroke-width="3" d="M24 130L96 144H208 M467 190H662 M662 245.08H714 M771.4 281.8H865L1036 339"/>
       <path stroke="var(--cp-accent)" stroke-dasharray="7 5" stroke-width="2" d="M24 130L1036 339.6"/>
-      <path class="wall" d="M96 190V144H208 M96 190H210 M335 135H481 M340 135V190H662 M449 190V245.08H662"/>
-      <path d="M207 145V190 M210 190H340 M474 138V187 M478 138V187 M485 193V242 M658 193V242 M662 193V245 M662 190V172H652 M662 245.08H714"/>
+      <path class="wall" d="M96 190V144H208 M96 190H210 M349 135H472.4 M354.5 135V190H408.32 M467 190H662 M408.32 190V245.08H662"/>
+      <path aria-label="L merdiven, ilk kol ve doğuya dönen ara sahanlık" d="M408.32 190v3.06h4.86v3.06h4.86v3.06h4.86v3.06h4.86v3.06h4.86v3.06h4.86v3.06h4.86v3.06h4.86v3.06H467"/>
+      <text x="451" y="235">−1,53</text>
+      <path d="M207 145V190 M210 190H354.5 M465 138V187 M469 138V187 M467 193V242 M658 193V242 M662 193V245 M662 190V172H652 M662 245.08H714"/>
       <path class="wood" d="M112 183V173L126 170L139 158H165L181 170L193 174V183Z"/>
       <circle class="soft" cx="129" cy="183" r="6"/><circle class="soft" cx="177" cy="183" r="6"/>
       <path d="M714 245.08v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06h5.22v3.06"/>
       <text class="key" x="152" y="119">Garaj · ±0,00</text>
       <text x="274" y="176">Giriş yolu</text>
-      <text class="key" x="407" y="164">Üst kat · ±0,00</text>
+      <text class="key" x="415" y="164">Üst kat · ±0,00</text>
       <text x="511" y="175">Teras</text>
       <g aria-label="Taşmalı havuzun 8 metrelik boyuna kesiti">
         <path fill="var(--cp-surface)" stroke="none" d="M545 186H692V218H545Z"/>
@@ -293,7 +292,7 @@
     </svg>
   </div>
 </section>
-<footer>Konsept · U merdiven 2,70 × 3,62 m · Kol genişliği 1,30 m. Duvar payları, baş mesafesi, korkuluk ve taşıyıcı sistem uygulama öncesinde doğrulanmalı.</footer>
+<footer>Konsept · L merdiven · Kol genişliği 1,10 m · 9 + 9 rıht × 17 cm · Basamak derinliği 27 cm · Ara sahanlık 1,10 × 1,10 m. Duvar payları, baş mesafesi, korkuluk ve taşıyıcı sistem uygulama öncesinde doğrulanmalı.</footer>
 
 </main>
 <script src="plans.js"></script>

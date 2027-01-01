@@ -198,23 +198,29 @@
   }
   var jt = (i) => -7 + i / 40,
     ee = (i) => -25.55 + i / 40;
-  // The lower floor sits east of the upper floor, flush with the guest wing.
   var lo = 192;
+  const upperNorth = 32;
+  const upperEast = 640;
+  const center = upperEast / 2;
+  const hallNorth = 282;
   var vt = {
-      west: 310,
-      turn: 362,
-      east: 454.8,
-      north: 134,
-      split: 186,
-      southRun: 190,
-      south: 242,
-      exit: 514.8,
+      west: 234,
+      width: 44,
+      south: hallNorth,
+      going: 10.8,
+      steps: 8,
+      get turn() { return this.west + this.width; },
+      get landing() { return this.south - this.width; },
+      get north() { return this.landing - this.steps * this.going; },
+      get east() { return this.turn + this.steps * this.going; },
       rise: 0.17,
       tread: 11.6,
     },
     Jt = { west: 144.8, east: 304.8, north: 458, south: 778 },
-    nd = [412, 556, 700, 844],
+    nd = Array.from({length: 4}, (_, index) => Jt.east + index * 144),
     oe = (i, t, e) => [jt(i), t, ee(e)];
+  const lowerEast = Jt.east + nd.length * 144;
+  const walkCenter = lowerEast - 26;
   function id(i) {
     let { box: t, add: e, cushion: n, finish: s } = Fr(i),
       r = tn("#566b36"),
@@ -225,24 +231,28 @@
     (o.color.set("#78894e"), a.color.set("#756755"));
     let h = 2.94,
       f = (w) => w / 40;
-    function u(w, L, I, k, j, tt, xt) {
-      t(w, jt((L + k) / 2), tt, ee((I + j) / 2), f(k - L), xt, f(j - I));
+    function fixtures(north, offset = 0) {
+      function u(w, L, I, k, j, tt, xt) {
+        t(w, jt(offset + (L + k) / 2), tt, ee(north + (I + j) / 2), f(k - L), xt, f(j - I));
+      }
+      const d = (w, L, I, k, j = 0, tt = Ie, xt = 0.18) =>
+        u(tt, w, L, I, k, j - xt / 2, xt);
+      function g(w, L, I, k, j, tt, xt) {
+        t(w, jt(offset + L), I, ee(north + k), j, tt, xt);
+      }
+      function R(w, L, I, k, j, tt, xt = j) {
+        e(w, new CylinderGeometry(j, xt, tt, 24), jt(offset + L), I, ee(north + k));
+      }
+      return { u, d, g, R };
     }
-    let d = (w, L, I, k, j = 0, tt = Ie, xt = 0.18) =>
-        u(tt, w, L, I, k, j - xt / 2, xt),
-      p = (w, L, I, k = 0, j = Ya, tt = h) =>
+    const { u, d, g, R } = fixtures(0);
+    let p = (w, L, I, k = 0, j = Ya, tt = h) =>
         u(j, L, w - 3, I, w + 3, k + tt / 2, tt),
       x = (w, L, I, k = 0, j = Ya, tt = h) =>
         u(j, w - 3, L, w + 3, I, k + tt / 2, tt),
       m = (w, L, I, k, j = 0.9, tt = 0) => u(Le, w, L, I, k, tt + j / 2, j);
-    function g(w, L, I, k, j, tt, xt) {
-      t(w, jt(L), I, ee(k), j, tt, xt);
-    }
     function M(w, L, I, k, j, tt, xt, Z = 0) {
       n(w, jt(L), I, ee(k), j, tt, xt, Z);
-    }
-    function R(w, L, I, k, j, tt, xt = j) {
-      e(w, new CylinderGeometry(j, xt, tt, 24), jt(L), I, ee(k));
     }
     function T(w, L, I) {
       g(Zn, w, L, I, 0.42, 0.045, 0.1);
@@ -284,21 +294,22 @@
         );
       }
     }
-    function _(w, L, I = 0) {
-      g(Le, w, I + 0.77, L, 3, 0.105, 1);
-      for (let k of [-1.12, 1.12])
+    function diningTable(w, L, compact = false) {
+      g(Le, w, 0.77, L, compact ? 2.2 : 3, 0.105, 1);
+      const leg = compact ? 0.88 : 1.12;
+      for (let k of [-leg, leg])
         for (let j of [-0.35, 0.35])
-          g(ue, w + k * 40, I + 0.36, L + j * 40, 0.08, 0.72, 0.08);
-      for (let k of [-45, -15, 15, 45])
+          g(ue, w + k * 40, 0.36, L + j * 40, 0.08, 0.72, 0.08);
+      for (let k of compact ? [-30, 0, 30] : [-45, -15, 15, 45])
         for (let j of [-1, 1]) {
           let tt = L + j * 36;
-          (M(Be, w + k, I + 0.46, tt, 0.51, 0.13, 0.51),
-            g(Le, w + k, I + 0.7, tt + j * 9, 0.52, 0.45, 0.06));
+          (M(Be, w + k, 0.46, tt, 0.51, 0.13, 0.51),
+            g(Le, w + k, 0.7, tt + j * 9, 0.52, 0.45, 0.06));
           for (let xt of [-8, 8])
             for (let Z of [-8, 8])
-              g(ue, w + k + xt, I + 0.22, tt + Z, 0.045, 0.44, 0.045);
+              g(ue, w + k + xt, 0.22, tt + Z, 0.045, 0.44, 0.045);
         }
-      S(w, I + 0.83, L, 0.28);
+      S(w, 0.83, L, 0.28);
     }
     function b(w, L, I, k, j = 0) {
       (M(Be, w, j + 0.32, L, I, 0.45, k),
@@ -342,28 +353,29 @@
         g(ue, w, I + 1, L - 6, 0.04, 0.17, 0.055));
     }
     function kitchen() {
+      const { u, d, g, R } = fixtures(upperNorth, -230);
       const steel = new MeshStandardMaterial({ color: "#adb4b6", metalness: 0.45, roughness: 0.32 });
       const graphite = tn("#384346");
       const quartz = Be.clone();
       quartz.roughness = 0.28;
 
       // Recess the base behind the drawer fronts and leave room for the sink bowl.
-      u(ue, 585, 4, 747, 28, 0.05, 0.1);
+      u(ue, 585, 4, 720, 28, 0.05, 0.1);
       u(graphite, 584, 4, 695, 30, 0.51, 0.82);
       u(graphite, 695, 4, 719, 30, 0.43, 0.66);
-      u(graphite, 719, 4, 748, 30, 0.51, 0.82);
-      u(graphite, 584, 30, 748, 31, 0.51, 0.82);
-      u(quartz, 584, 3, 748, 4, 1.27, 0.62);
-      u(ue, 584, 4, 748, 17, 2.02, 0.88);
-      for (let bay = 0; bay < 6; bay++) {
-        const center = 584 + (bay + 0.5) * 164 / 6;
+      u(graphite, 719, 4, 721, 30, 0.51, 0.82);
+      u(graphite, 584, 30, 721, 31, 0.51, 0.82);
+      u(quartz, 584, 3, 721, 4, 1.27, 0.62);
+      u(ue, 584, 4, 721, 17, 2.02, 0.88);
+      for (let bay = 0; bay < 5; bay++) {
+        const center = 584 + (bay + 0.5) * 137 / 5;
         g(Be, center, 2.02, 17.5, 0.672, 0.87, 0.025);
         for (const y of [0.235, 0.505, 0.775])
           g(oak, center, y, 31.5, 0.672, 0.253, 0.025);
       }
-      g(Zn, 666, 1.57, 15, 4.04, 0.02, 0.025);
+      g(Zn, 652.5, 1.57, 15, 3.37, 0.02, 0.025);
       d(584, 4, 695, 33, 0.96, quartz, 0.04);
-      d(719, 4, 748, 33, 0.96, quartz, 0.04);
+      d(719, 4, 721, 33, 0.96, quartz, 0.04);
       d(695, 4, 719, 12, 0.96, quartz, 0.04);
       d(695, 29, 719, 33, 0.96, quartz, 0.04);
       d(695, 12, 719, 29, 0.78, steel, 0.04);
@@ -383,147 +395,132 @@
       g(graphite, 652, 1.54, 15, 0.77, 0.08, 0.55);
       g(Zn, 652, 1.495, 24, 0.62, 0.01, 0.025);
 
-      // Full-height bank: French-door refrigerator, oven and pantry.
-      u(graphite, 758, 4, 868, 31, 1.23, 2.46);
-      for (const x of [767.5, 786.5]) {
-        g(steel, x, 1.28, 32, 0.464, 1.28, 0.05);
-        g(ue, x, 2.2, 31.5, 0.464, 0.52, 0.025);
-      }
-      for (const x of [775, 779]) g(graphite, x, 1.25, 33.8, 0.028, 0.72, 0.04);
-      g(steel, 777, 0.34, 32, 0.94, 0.56, 0.05);
-      g(graphite, 777, 0.55, 33.8, 0.72, 0.028, 0.04);
-      g(oak, 810, 0.45, 31.5, 0.69, 0.88, 0.025);
-      g(oak, 810, 2, 31.5, 0.69, 0.92, 0.025);
-      g(ue, 810, 1.215, 32, 0.69, 0.63, 0.05);
-      g(screen, 810, 1.16, 33.2, 0.58, 0.39, 0.01);
-      g(steel, 810, 1.37, 34, 0.58, 0.035, 0.05);
-      g(Zn, 810, 1.46, 33.2, 0.1, 0.025, 0.01);
-      for (const x of [835, 857]) g(oak, x, 1.24, 31.5, 0.54, 2.44, 0.025);
-
-      u(ue, 604, 78, 720, 110, 0.05, 0.1);
-      u(graphite, 602, 77, 722, 111, 0.51, 0.82);
-      for (const x of [617, 647, 677, 707])
-        for (const z of [76.5, 111.5]) g(oak, x, 0.51, z, 0.736, 0.81, 0.025);
-      d(600, 75, 724, 113, 0.96, quartz, 0.04);
+      // The corner opening separates the north counter from the east return.
+      u(graphite, 756, 52, 784, 118, 1.23, 2.46);
+      for (const z of [61.5, 80.5])
+        g(steel, 755, 1.28, z, 0.05, 1.28, 0.464);
+      g(steel, 755, 0.34, 71, 0.05, 0.56, 0.94);
+      for (const z of [69, 73]) g(ue, 753, 1.24, z, 0.04, 0.7, 0.028);
+      g(oak, 755, 1.23, 104, 0.05, 2.44, 0.69);
+      g(screen, 753, 1.2, 104, 0.05, 0.57, 0.63);
+      g(steel, 751, 1.38, 104, 0.04, 0.035, 0.56);
+      u(oak, 757, 118, 784, 158, 0.46, 0.92);
+      d(754, 118, 784, 158, 0.96, quartz, 0.04);
+      u(graphite, 610, 77, 686, 105, 0.46, 0.92);
+      for (const x of [620, 648, 676])
+        g(oak, x, 0.51, 105.5, 0.65, 0.81, 0.025);
+      d(608, 75, 688, 107, 0.96, quartz, 0.04);
+      for (const x of [628, 668])
+        (R(ue, x, 2.58, 91, 0.013, 0.68), R(Zn, x, 2.17, 91, 0.11, 0.2, 0.18));
     }
-    (d(0, 0, 988, vt.north),
+    (d(0, upperNorth, upperEast, vt.north),
       d(0, vt.north, vt.west, vt.south),
-      d(vt.east, vt.north, 988, vt.south),
-      d(0, vt.south, 988, 302),
-      d(730, 302, 988, 482),
-      p(0, 0, 464, 0, se),
-      p(0, 524, 988, 0, se),
-      u(Le, 464, -2, 524, 2, 2.7, 0.48),
-      A(464, 524, 0, 0, 2, !1),
-      x(0, 0, 252, 0, se),
-      u(Ti, -0.5, 252, 0.5, 302, h / 2, h - 0.06),
-      g(ue, 0, h / 2, 252, 0.12, h, 0.06),
-      g(ue, 0, h / 2, 302, 0.12, h, 0.12),
-      u(ue, -2, 252, 2, 302, 0.033, 0.065),
-      u(ue, -2, 252, 2, 302, h - 0.033, 0.065),
-      x(988, 0, 482, 0, se),
-      A(0, 452, 302, 0, 5),
-      A(452, 536, 302, 0, 2, !1),
-      A(536, 730, 302, 0, 3),
-      x(730, 302, 482, 0, se),
-      p(482, 730, 750, 0, se),
-      p(482, 865, 988, 0, se),
-      A(750, 865, 482, 0, 3),
-      u(se, 872, 485, 928, 514, 0.41, 0.82),
-      d(868, 485, 932, 518, 0.9, Ie, 0.08),
-      u(se, 878, 485, 922, 490, 1.25, 0.7),
-      u(se, 878, 490, 882, 514, 1.25, 0.7),
-      u(se, 918, 490, 922, 514, 1.25, 0.7),
-      d(882, 490, 918, 514, 0.96, ue, 0.06),
-      d(876, 485, 924, 516, 1.73, se, 0.13),
-      u(se, 886, 486, 914, 505, 2.725, 1.99),
-      d(883, 483, 917, 508, 3.8, ue, 0.08),
-      g(ue, 900, 1.04, 514, 0.92, 0.035, 0.035),
-      x(324, 0, 54),
-      x(416, 0, 54),
-      p(54, 324, 374),
-      p(54, 410, 416),
-      m(338, 13, 401, 29, 0.97),
-      m(297, 4, 321, 80, 2.24),
-      m(321, 60, 371, 80, 0.72),
-      m(419, 4, 443, 80, 2.24),
-      x(876, 0, 38),
-      x(876, 78, 194),
-      x(876, 234, 302),
-      p(122, 876, 988),
-      p(302, 730, 812),
-      p(302, 852, 988),
-      d(876, 122, 988, 302, 0.012, c, 0.016),
-      P(911, 151, 0),
-      g(Be, 954, 0.25, 261, 0.44, 0.5, 0.68),
-      u(Ti, 942, 124, 945, 189, 1.03, 2.06),
-      m(880, 5, 982, 24, 1.95),
-      m(965, 24, 982, 118, 1.95),
-      F(900, 320, 80, 40, 0),
-      F(900, 410, 80, 40, 0),
-      m(734, 305, 808, 329, 2.03),
-      m(766, 449, 850, 475, 0.75),
-      M(Be, 808, 0.46, 433, 0.49, 0.12, 0.49),
-      b(762, 391, 0.91, 0.86),
-      d(69, 94, 262, 270, 0.022, Lc, 0.018),
-      b(166, 112, 4.7, 0.88),
-      b(241, 201, 0.95, 3.35),
-      M(Be, 92, 0.42, 61, 0.96, 0.53, 0.86),
-      M(Be, 220, 0.42, 61, 0.96, 0.53, 0.86),
-      m(101, 144, 154, 221, 0.44),
-      m(4, 113, 27, 252, 0.72),
-      g(ue, 7, 1.47, 179, 0.07, 1.03, 2.65),
-      u(se, 104, 3, 208, 20, 1.47, 2.94),
-      g(ue, 156, 0.65, 21, 1.34, 0.69, 0.07),
-      g(Zn, 156, 0.44, 23, 1.04, 0.08, 0.032));
+      d(vt.turn, vt.north, upperEast, vt.landing),
+      d(vt.east, vt.landing, upperEast, vt.south),
+      d(448, hallNorth, upperEast, 442),
+      p(upperNorth, 0, 294, 0, se),
+      p(upperNorth, 346, upperEast, 0, se),
+      u(Le, 294, upperNorth - 2, 346, upperNorth + 2, 2.7, 0.48),
+      A(294, 346, upperNorth, 0, 2, false),
+      x(0, upperNorth, 232, 0, se),
+      u(Ti, -0.5, 232, 0.5, hallNorth, h / 2, h - 0.06),
+      g(ue, 0, h / 2, 232, 0.12, h, 0.06),
+      g(ue, 0, h / 2, hallNorth, 0.12, h, 0.12),
+      x(upperEast, upperNorth, 442, 0, se),
+      A(0, 166, hallNorth, 0, 3),
+      A(166, 230, hallNorth, 0, 2, false),
+      A(230, 448, hallNorth, 0, 4, false),
+      x(448, hallNorth, 442, 0, se),
+      p(442, 448, 464, 0, se),
+      p(442, 550, upperEast, 0, se),
+      A(464, 550, 442, 0, 3),
+      m(222, 36, 286, 52, 0.72),
+      x(558, upperNorth, 38),
+      x(558, 78, 198),
+      x(558, 236, hallNorth),
+      p(116, 558, upperEast),
+      p(hallNorth, 448, 508),
+      p(hallNorth, 546, upperEast),
+      d(558, 116, upperEast, hallNorth, 0.012, c, 0.016),
+      P(578, 142, 0),
+      g(Be, 618, 0.25, 245, 0.44, 0.5, 0.68),
+      u(Ti, 600, 120, 603, 183, 1.03, 2.06),
+      m(620, 36, 636, 112, 1.95),
+      m(562, 96, 620, 112, 1.95),
+      F(552, 296, 80, 40, 0),
+      F(552, 384, 80, 40, 0),
+      m(452, 286, 504, 310, 2.03),
+      m(466, 410, 538, 435, 0.75),
+      M(Be, 502, 0.46, 394, 0.49, 0.12, 0.49),
+      b(475, 354, 0.86, 0.8),
+      d(46, 100, 164, 222, 0.022, Lc, 0.018),
+      b(105, 117, 2.95, 0.82),
+      b(147, 178, 0.85, 2.2),
+      M(Be, 65, 0.42, 64, 0.86, 0.53, 0.8),
+      M(Be, 151, 0.42, 64, 0.86, 0.53, 0.8),
+      m(68, 147, 110, 199, 0.44),
+      m(4, 104, 25, 232, 0.72),
+      g(ue, 7, 1.47, 168, 0.07, 1.03, 2.35));
     kitchen();
-    for (let bar = 883; bar < 918; bar += 2)
-      g(ue, bar, 1.04, 502, 0.018, 0.018, 0.6);
-    for (let w of [634, 690])
-      (R(ue, w, 2.58, 94, 0.013, 0.68), R(Zn, w, 2.17, 94, 0.11, 0.2, 0.18));
-    (_(662, 204),
-      d(0, vt.south, lo + 796, 714, -3.06),
-      d(vt.west, vt.north, vt.exit, vt.south, -3.06),
-      p(vt.south, 0, vt.east, -3.06, se),
-      p(vt.south, vt.exit, lo + 796, -3.06, se));
-    for (const [wall, end] of [[lo, 458], [lo + 796, 714]]) {
-      x(wall, vt.south, 258, -3.06, se);
-      x(wall, 306, end, -3.06, se);
-      x(wall, 258, 306, -0.76, se, 0.64);
-      u(Ti, wall - 0.5, 258, wall + 0.5, 306, -1.91, 2.3);
-      for (const jamb of [258, 306])
+    for (let bar = 559; bar < 594; bar += 2)
+      g(ue, bar, 1.04, 462, 0.018, 0.018, 0.6);
+    (u(se, 548, 445, 604, 474, 0.41, 0.82),
+      d(544, 445, 608, 478, 0.9, Ie, 0.08),
+      u(se, 554, 445, 598, 450, 1.25, 0.7),
+      u(se, 554, 450, 558, 474, 1.25, 0.7),
+      u(se, 594, 450, 598, 474, 1.25, 0.7),
+      d(558, 450, 594, 474, 0.96, ue, 0.06),
+      d(552, 445, 600, 476, 1.73, se, 0.13),
+      u(se, 562, 446, 590, 465, 2.725, 1.99),
+      d(559, 443, 593, 468, 3.8, ue, 0.08),
+      g(ue, 576, 1.04, 474, 0.92, 0.035, 0.035),
+      diningTable(450, 212, true),
+      d(0, hallNorth, lo, 350, -3.06),
+      d(lo, hallNorth, Jt.east, Jt.north, -3.06),
+      d(Jt.east, hallNorth, lowerEast, 714, -3.06),
+      d(vt.west, vt.north, vt.turn, vt.landing, -3.06),
+      d(vt.west, vt.landing, vt.east + 52, hallNorth, -3.06),
+      p(hallNorth, 0, vt.west, -3.06, se),
+      p(hallNorth, vt.east + 52, lowerEast, -3.06, se));
+    for (const [wall, end] of [[lo, 458], [lowerEast, 714]]) {
+      x(wall, hallNorth, 292, -3.06, se);
+      x(wall, 340, end, -3.06, se);
+      x(wall, 292, 340, -0.76, se, 0.64);
+      u(Ti, wall - 0.5, 292, wall + 0.5, 340, -1.91, 2.3);
+      for (const jamb of [292, 340])
         g(ue, wall, -1.91, jamb, 0.09, 2.3, 0.07);
       for (const height of [-3.03, -0.79])
-        g(ue, wall, height, 282, 0.09, 0.06, 1.2);
+        g(ue, wall, height, 316, 0.09, 0.06, 1.2);
       for (const side of [-1, 1])
-        R(ue, wall + side * 2, -1.96, 300, 0.018, 0.42);
+        R(ue, wall + side * 2, -1.96, 334, 0.018, 0.42);
     }
-    (x(vt.west, vt.north, vt.south, -3.06, se),
-      p(vt.north, vt.west, vt.east, -3.06, se),
-      x(vt.exit, vt.split, vt.south, -3.06, se),
-      p(vt.split, vt.east, vt.exit, -3.06, se));
+    (x(vt.west, vt.north, hallNorth, -3.06, se),
+      p(vt.north, vt.west, vt.turn, -3.06, se),
+      x(vt.turn, vt.north, vt.landing, -3.06, se),
+      p(vt.landing, vt.turn, vt.east + 52, -3.06, se),
+      x(vt.east + 52, vt.landing, hallNorth, -3.06, se));
     for (let w of nd) {
-      (p(322, w, w + 6, -3.06),
-        p(322, w + 42, w + 144, -3.06),
-        x(w + 46, 322, 370, -3.06),
-        x(w + 46, 406, 420, -3.06),
-        p(420, w + 46, w + 144, -3.06),
-        d(w + 47, 323, w + 142, 419, -3.06 + 0.013, c, 0.016),
-        P(w + 62, 339, -3.06),
-        g(Be, w + 119, -3.06 + 0.25, 403, 0.43, 0.48, 0.66),
-        u(Ti, w + 101, 325, w + 104, 370, -3.06 + 0.99, 1.98),
-        u(paleOak, w + 48, 423, w + 140, 445, -1.86, 2.2),
-        u(paleOak, w + 50, 425, w + 138, 443, -3.01, 0.1),
-        d(w + 38, 469, w + 140, 568, -3.06 + 0.017, Lc, 0.013),
-        F(w + 51, 478, 80, 72, -3.06, true));
+      (p(350, w, w + 6, -3.06),
+        p(350, w + 42, w + 144, -3.06),
+        x(w + 46, 350, 398, -3.06),
+        x(w + 46, 434, 448, -3.06),
+        p(448, w + 46, w + 144, -3.06),
+        d(w + 47, 351, w + 142, 447, -3.06 + 0.013, c, 0.016),
+        P(w + 62, 367, -3.06),
+        g(Be, w + 119, -3.06 + 0.25, 431, 0.43, 0.48, 0.66),
+        u(Ti, w + 101, 353, w + 104, 398, -3.06 + 0.99, 1.98),
+        u(paleOak, w + 48, 451, w + 140, 473, -1.86, 2.2),
+        u(paleOak, w + 50, 453, w + 138, 471, -3.01, 0.1),
+        d(w + 38, 497, w + 140, 596, -3.06 + 0.017, Lc, 0.013),
+        F(w + 51, 506, 80, 72, -3.06, true));
       for (let door = 0; door < 4; door++) {
         const left = w + 48 + door * 23;
-        u(paleOak, left + 0.2, 445, left + 22.8, 447, -1.86, 2.18);
-        g(paleOak, left + (door % 2 ? 2 : 21), -1.98, 448, 0.035, 0.44, 0.05);
+        u(paleOak, left + 0.2, 473, left + 22.8, 475, -1.86, 2.18);
+        g(paleOak, left + (door % 2 ? 2 : 21), -1.98, 476, 0.035, 0.44, 0.05);
       }
-      g(ue, w + 5, -1.83, 514, 0.085, 0.72, 1.26);
-      g(screen, w + 6.8, -1.83, 514, 0.012, 0.68, 1.21);
-      for (let L of [466, 564])
+      g(ue, w + 5, -1.83, 542, 0.085, 0.72, 1.26);
+      g(screen, w + 6.8, -1.83, 542, 0.012, 0.68, 1.21);
+      for (let L of [494, 592])
         (m(w + 114, L - 6, w + 135, L + 6, 0.53, -3.06),
           g(ue, w + 136, -1.9, L, 0.25, 0.018, 0.018),
           R(ue, w + 131, -1.95, L, 0.035, 0.11),
@@ -559,32 +556,21 @@
         g(Le, w + 10 + L * 3, -3.06 + h / 2, 715, 0.055, h, 0.14);
       S(w + 116, -3.06, 741, 0.78);
     }
-    for (let w of nd) x(w, 322, 714, -3.06, se);
-    (d(144.8, 302, nd[0], 458, -0.197, Ya, 0.038),
-      d(nd[0], 322, 988, 714, -0.197, Ya, 0.038),
-      p(322, lo, 212, -3.06),
-      p(322, 252, nd[0], -3.06),
-      p(458, Jt.west, 330, -3.06, se),
-      p(458, 370, nd[0], -3.06, se),
-      p(714, Jt.east, nd[0], -3.06, se),
-      m(314, 530, 343, 615, 1.27, -3.06),
-      R(ue, 334, -2.68, 658, 0.29, 0.76),
-      R(ue, 374, -2.68, 658, 0.29, 0.76),
-      d(-32, 458, 0, 714, -3.06, Ie),
-      d(-32, 714, Jt.west, 810, -3.06, Ie),
-      S(28, -3.06, 690, 0.8),
-      S(126, -3.06, 431, 0.7));
-    const pathWidth = 51;
-    const pathEast = Jt.east + 3 + pathWidth;
-    const pathSouth = Jt.south + 3 + pathWidth;
-    const pathWest = Jt.west - 3 - pathWidth;
-    d(pathEast, 714, lo + 796, 714 + pathWidth, -3.06, Ie);
-    d(Jt.east, 714, pathEast, pathSouth, -3.06, Ie);
-    d(Jt.west, Jt.south, Jt.east, pathSouth, -3.06, Ie);
-    d(pathWest, 810, Jt.west, pathSouth, -3.06, Ie);
-    d(-32, 810, pathWest, 874, -3.06, o, 0.14);
-    d(pathWest, pathSouth, pathEast, 874, -3.06, o, 0.14);
-    d(pathEast, 714 + pathWidth, lo + 796, 874, -3.06, o, 0.14);
+    for (let w of nd) x(w, 350, w === Jt.east ? Jt.north : 714, -3.06, se);
+    (d(144.8, hallNorth, nd[0], 458, -0.197, Ya, 0.038),
+      d(nd[0], 350, lowerEast, 714, -0.197, Ya, 0.038),
+      p(350, lo, 212, -3.06),
+      p(350, 252, nd[0], -3.06),
+      p(Jt.north, Jt.west, Jt.east, -3.06, se),
+      m(196, 396, 222, 444, 1.27, -3.06),
+      R(ue, 245, -2.68, 432, 0.29, 0.76),
+      R(ue, 280, -2.68, 432, 0.29, 0.76),
+      d(80, 426 + 17 * vt.tread, 136, 778, -3.06, Ie),
+      d(-32, 778, Jt.east, 832, -3.06, Ie),
+      d(Jt.east, 714, 358.8, 832, -3.06, Ie),
+      d(358.8, 714, lowerEast, 765, -3.06, Ie),
+      d(-32, 832, 358.8, 874, -3.06, o, 0.14),
+      d(358.8, 765, lowerEast, 874, -3.06, o, 0.14));
     const gardenLevel = -3.06 - 12 * vt.rise;
     const landing = 830 + 11 * vt.tread;
     for (let step = 0; step < 11; step++) {
@@ -600,72 +586,44 @@
         Math.atan2(vt.rise, f(vt.tread)));
     d(-88, landing, -32, landing + 56, gardenLevel, Ie);
     d(-32, landing, 144, landing + 56, gardenLevel, o);
-    const poolWall = Jt.west - 3;
-    M(Be, poolWall - 20, -2.74, 578, 0.9, 0.45, 3);
-    M(Be, poolWall - 4.5, -2.41, 578, 0.22, 0.51, 3);
-    for (const offset of [-40, 0, 40])
-      M(offset ? Ur : Nc, poolWall - 13, -2.43, 578 + offset, 0.18, 0.31, 0.38);
-    m(58, 556, 86, 600, 0.4, -3.06);
-    for (const side of [-1, 1]) {
-      const center = 578 + side * 54;
-      M(Be, 72, -2.74, center, 0.9, 0.45, 0.9);
-      M(Be, 72, -2.41, center + side * 15.5, 0.9, 0.51, 0.22);
-      M(Nc, 72, -2.43, center + side * 7, 0.38, 0.31, 0.18);
+    const landingY = -(vt.steps + 1) * vt.rise;
+    d(vt.west, vt.landing, vt.turn, vt.south, landingY, Le, vt.rise);
+    for (let step = 0; step < vt.steps; step++) {
+      const start = vt.north + step * vt.going;
+      const east = vt.turn + step * vt.going;
+      const level = -(step + 1) * vt.rise;
+      d(vt.west, start, vt.turn, start + vt.going, level, Le, vt.rise);
+      d(east, vt.landing, east + vt.going, vt.south, landingY + level, Le, vt.rise);
+      for (const edge of [vt.west + 4, vt.turn - 4])
+        g(ue, edge, level + 0.48, start, 0.045, 0.96, 0.045);
+      for (const edge of [vt.landing + 4, vt.south - 4])
+        g(ue, east, landingY + level + 0.48, edge, 0.045, 0.96, 0.045);
     }
-    for (const end of [494, 662]) {
-      g(ue, 79, -1.86, end, 0.07, 2.4, 0.07);
-      u(Le, 75, end - 2, poolWall, end + 2, -0.66, 0.12);
+    const length = vt.steps * Math.hypot(f(vt.going), vt.rise);
+    const angle = Math.atan2(vt.rise, f(vt.going));
+    const railY = 0.96 - (1 + vt.steps / 2) * vt.rise;
+    for (const offset of [4, vt.width - 4]) {
+      e(ue, new BoxGeometry(0.055, 0.055, length), jt(vt.west + offset),
+        railY, ee((vt.north + vt.landing) / 2), angle);
+      e(ue, new BoxGeometry(length, 0.055, 0.055).rotateZ(-angle),
+        jt((vt.turn + vt.east) / 2), landingY + railY, ee(vt.landing + offset));
     }
-    for (let slat = 77.5; slat < poolWall; slat += 9)
-      g(Le, slat, -0.52, 578, 0.11, 0.16, 4.4);
-    T(109, -0.64, 578);
-    for (let w = 0; w < 8; w++) {
-      let L = vt.east - w * vt.tread,
-        I = vt.turn + w * vt.tread;
-      (d(L - vt.tread, vt.north, L, vt.split, -(w + 1) * vt.rise, Le, 0.17),
-        d(
-          I,
-          vt.southRun,
-          I + vt.tread,
-          vt.south,
-          -1.53 - (w + 1) * vt.rise,
-          Le,
-          0.17,
-        ));
-    }
-    (d(vt.west, vt.north, vt.turn, vt.south, -1.53, Le, 0.17),
-      d(vt.east, vt.split, vt.exit, vt.south, -3.06, se, 0.18));
-    for (let [w, L, I] of [
-      [vt.north, vt.west, vt.east],
-      [vt.south, vt.west, vt.east],
-    ])
-      p(w, L, I, 0, se, 0.94);
-    (x(vt.west, vt.north, vt.south, 0, se, 0.94),
-      x(vt.east, vt.split + 4, vt.south, 0, se, 0.94));
-    let B = 7 * vt.rise,
-      z = f(7 * vt.tread),
-      U = Math.atan2(B, z),
-      G = new Mesh(new BoxGeometry(Math.hypot(z, B), 0.045, 0.055), ue);
-    (G.position.set(jt((vt.turn + vt.east) / 2), 0.96 - 4.5 * vt.rise, ee(vt.split + 2)),
-      (G.rotation.z = U),
-      i.add(G));
-    for (let w = 0; w < 8; w++)
-      g(
-        ue,
-        vt.east - (w + 0.5) * vt.tread,
-        -(w + 1) * vt.rise + 0.48,
-        vt.split + 2,
-        0.045,
-        0.96,
-        0.05,
-      );
-    (d(144.8, 302, 730, 458, 0),
-      d(nd[0], 458, 682, 534, -0.018, o),
-      d(682, 458, 730, 482, 0, Ie),
-      d(682, 482, 988, 534, 0, Ie),
-      d(nd[0], 534, lo + 796, 714, -0.018, o));
+    x(vt.west, vt.north, vt.south, 0, se, 0.94);
+    x(vt.turn, vt.north, vt.landing, 0, se, 0.94);
+    p(vt.landing, vt.turn, vt.east, 0, se, 0.94);
+    x(vt.east, vt.landing, vt.south, 0, se, 0.94);
+    p(vt.south, vt.west, vt.turn, -3.06, se, 1.53);
+    for (const edge of [vt.west + 4, vt.turn - 4])
+      g(ue, edge, landingY + 0.48, vt.south - 4, 0.045, 0.96, 0.045);
+    u(ue, vt.west + 4, vt.landing, vt.west + 6, vt.south - 4, landingY + 0.96, 0.055);
+    u(ue, vt.west + 4, vt.south - 5, vt.turn, vt.south - 3, landingY + 0.96, 0.055);
+    (d(80, hallNorth, 144.8, 426, 0),
+      d(144.8, hallNorth, 448, 458, 0),
+      d(Jt.east + 24, 458, 448, 494, -0.018, o),
+      d(448, 442, upperEast, 494, 0, Ie),
+      d(Jt.east + 24, 494, lowerEast, 714, -0.018, o));
     for (let [w, L] of [
-      [Jt.east + 24, lo + 796],
+      [Jt.east + 24, lowerEast],
     ]) {
       (p(714, w, L, -0.18, ue, 0.18),
         u(Ti, w, 713, L, 715, 0.44, 0.9),
@@ -674,17 +632,18 @@
         g(ue, I, 0.44, 714, 0.043, 0.93, 0.056);
     }
     for (let [w, L, I] of [
-      [144.8, 354, 458],
-      [lo + 796, 534, 714],
+      [80, hallNorth, 426],
+      [144.8, 426, 458],
+      [lowerEast, 494, 714],
     ]) {
       (u(Ti, w - 1, L, w + 1, I, 0.44, 0.9),
         u(ue, w - 2, L, w + 2, I, 0.91, 0.045));
       for (let k = L + 3; k <= I; k += 48)
         g(ue, w, 0.44, k, 0.045, 0.93, 0.057);
     }
-    _(622, 380);
+    diningTable(346, 370);
     for (let [w, L] of [
-      [545, 694],
+      [269, 418],
     ]) {
       for (let I = w; I <= L; I += 9) g(Le, I, 2.81, 371, 0.11, 0.16, 3.55);
       u(Le, w - 4, 437, L + 4, 443, 2.73, 0.18);
@@ -706,16 +665,14 @@
     }
     for (let [w, L] of [
       [470, 686],
-      [772, 550],
+      [772, 565],
       [775, 684],
-      [392, 425],
-      [712, 435],
+      [423, 425],
     ])
       S(w, 0, L, 1);
     const marble = Be.clone();
     marble.roughness = 0.38;
     const rim = 24;
-    d(Jt.east + rim, Jt.north, nd[0], 714, -0.018, o);
     x(Jt.east, Jt.north, Jt.south, -3.06, se, 3);
     d(Jt.east, Jt.north, Jt.east + rim, Jt.south, 0, marble, 0.18);
     d(Jt.west, Jt.north - rim, Jt.east + rim, Jt.north, 0.004, marble, 0.08);
@@ -724,46 +681,32 @@
     (u(l, Jt.west, Jt.south - 3, Jt.east, Jt.south + 3, -0.282, 0.4),
       p(Jt.south, Jt.west, Jt.east, -3.06, se, 2.59),
       d(Jt.west, Jt.north, Jt.east, Jt.south, -1.37, l),
-      d(-12, -12, 718, 314, 3.18, a, 0.24),
-      d(718, -12, 1e3, 494, 3.18, a, 0.24));
+      d(-12, upperNorth - 12, 436, 294, 3.18, a, 0.24),
+      d(436, upperNorth - 12, upperEast + 12, 454, 3.18, a, 0.24));
     for (let [w, L, I, k] of [
-      [-13, -13, 1001, -9],
-      [-13, 310, 718, 314],
-      [718, 490, 1001, 494],
-      [-13, -9, -9, 310],
-      [997, -9, 1001, 490],
-      [718, 310, 722, 490],
+      [-13, upperNorth - 13, upperEast + 13, upperNorth - 9],
+      [-13, 290, 436, 294],
+      [436, 450, upperEast + 13, 454],
+      [-13, upperNorth - 9, -9, 290],
+      [upperEast + 9, upperNorth - 9, upperEast + 13, 450],
+      [436, 290, 440, 450],
     ])
       u(ue, w, L, I, k, 3.12, 0.15);
-    d(0, 302, 52, 354, -1.53, Ie, 1.53);
-    x(0, 302, 354, -1.53, Ti, 0.9);
-    x(0, 302, 354, -0.63, ue, 0.045);
     const slope = Math.atan2(vt.rise, f(vt.tread));
     const railLength = Math.hypot(f(vt.tread), vt.rise);
-    d(988, 0, 1040, 534, 0, Ie, 0.24);
-    for (const z of [224, 370, 510])
-      g(se, 1034, -1.53, z, 0.24, 3.06, 0.24);
-    u(Ti, 1039, 0, 1041, 534, 0.45, 0.9);
-    u(ue, 1038, 0, 1042, 534, 0.92, 0.045);
-    for (let z = 0; z < 534; z += 48)
-      g(ue, 1040, 0.45, z, 0.045, 0.9, 0.045);
-    u(Ti, 988, 533, 1040, 535, 0.45, 0.9);
-    u(ue, 988, 532, 1040, 536, 0.92, 0.045);
-    for (const edge of [988, 1040])
-      g(ue, edge, 0.45, 534, 0.045, 0.9, 0.045);
-    for (let step = 0; step < 8; step++) {
-      const east = 144.8 - step * vt.tread;
-      const north = 354 + step * vt.tread;
+    d(upperEast, upperNorth, lowerEast, 494, 0, Ie, 0.24);
+    u(Ti, lowerEast - 1, upperNorth, lowerEast + 1, 494, 0.45, 0.9);
+    u(ue, lowerEast - 2, upperNorth, lowerEast + 2, 494, 0.92, 0.045);
+    for (let z = upperNorth; z < 494; z += 48)
+      g(ue, lowerEast, 0.45, z, 0.045, 0.9, 0.045);
+    for (let step = 0; step < 17; step++) {
+      const north = 426 + step * vt.tread;
       const level = -(step + 1) * vt.rise;
-      d(east - vt.tread, 302, east, 354, level, Ie, 3.06 + level);
-      d(0, north, 52, north + vt.tread, level - 1.53, Ie, 1.53 + level);
-      g(ue, east, level + 0.45, 354, 0.045, 0.9, 0.045);
-      const rail = new BoxGeometry(railLength, 0.055, 0.055).rotateZ(slope);
-      e(ue, rail, jt(east - vt.tread / 2), level + 0.9 - vt.rise / 2, ee(354));
-      for (const edge of [0, 52]) {
-        g(ue, edge, level - 1.08, north, 0.045, 0.9, 0.045);
+      d(80, north, 136, north + vt.tread, level, Ie, 3.26 + level);
+      for (const edge of [81, 135]) {
+        g(ue, edge, level + 0.45, north, 0.045, 0.9, 0.045);
         e(ue, new BoxGeometry(0.055, 0.055, railLength),
-          jt(edge), level - 0.63, ee(north), slope);
+          jt(edge), level + 0.9 - vt.rise / 2, ee(north + vt.tread / 2), slope);
       }
     }
     s();
@@ -974,14 +917,14 @@
       (1 - MathUtils.smoothstep(x, east.x, east.x + 35));
   }
   var Oc = jt(0),
-    Ka = ee(0),
-    $a = jt(lo + 796),
+    Ka = ee(upperNorth),
+    $a = jt(lowerEast),
     od = jt(-60),
-    kM = ee(vt.south),
+    kM = ee(hallNorth),
     Ei = Math.atan2(7, 35),
     qe = (i) => -45 + (i + 10) * Math.tan(Ei),
     ze = 7.5,
-    garageShift = 2.4,
+    garageShift = 2.8,
     garageBack = (x) => qe(x) + garageShift,
     Bc = 6.3,
     apronDepth = 5.1,
@@ -1004,7 +947,7 @@
     zc = -90 / 285,
     I_ = (ja + 0.7) * Math.hypot(1, zc),
     li = (i) => 35 + (i + 35) * zc - I_,
-    on = ee(vt.south + 40),
+    on = ee(hallNorth + 34),
     zr = -25,
     Ls = Fc(
       [
@@ -1064,8 +1007,8 @@
     const a = roadSide[index - 1], b = roadSide[index];
     return a.clone().lerp(b, (x - a.x) / (b.x - a.x));
   }
-  const approach = roadSideAt(jt(1014));
-  const approachLeft = roadSideAt($a), approachRight = roadSideAt(jt(1040));
+  const approach = roadSideAt(jt(walkCenter));
+  const approachLeft = roadSideAt(jt(walkCenter - 26)), approachRight = roadSideAt($a);
   const approachStart = Math.max(approachLeft.z, approachRight.z);
   const approachDrop = -approach.y - 0.045;
   const approachRisers = Math.max(2, Math.ceil(approachDrop / vt.rise));
@@ -1091,19 +1034,19 @@
       a = r * Is - s * Br;
     if (
       (n(wi(o, a, -Ja / 2, Ja / 2, 0, Bc + apronDepth), -0.22, 0.8),
-      n(wi(i, t, jt(0), jt(988), ee(0), ee(282)), -0.22, 0.85),
-      n(wi(i, t, jt(730), jt(988), ee(282), ee(483)), -3.06 - 0.23, 1.4),
-      n(wi(i, t, jt(-4), jt(lo + 800), kM - 0.05, ee(874)), -3.06 - 0.19, 1.7),
+      n(wi(i, t, jt(0), $a, Ka, ee(282)), -0.26, 0.85),
+      n(wi(i, t, jt(-4), jt(lowerEast + 4), kM - 0.05, ee(874)), -3.06 - 0.19, 1.7),
       n(
-        wi(i, t, jt(vt.west - 3), jt(vt.exit + 2), ee(vt.north - 3), ee(282)),
+        wi(i, t, jt(vt.west - 3), jt(vt.turn + 3), ee(vt.north - 3), ee(282)),
         -3.06 - 0.24,
         0.4,
       ),
+      n(wi(i, t, jt(vt.turn), jt(vt.east + 55), ee(vt.landing - 3), kM), -3.3, 0.4),
       n(wi(i, t, jt(-88), jt(0), on - 0.7, ee(830)), -3.26, 1),
       n(wi(i, t, jt(-88), jt(-32), ee(830), ee(1014)),
         -3.36 - 2.04 * MathUtils.clamp((t - ee(830)) / (11 * vt.tread / 40), 0, 1), 0.8),
       n(wi(i, t, jt(-88), jt(144), ee(958), ee(1014)), -5.28, 1.5),
-      n(wi(i, t, jt(494) - 1.2, jt(494) + 1.2, -30, ee(0)), -0.19, 0.9),
+      n(wi(i, t, jt(center) - 1.2, jt(center) + 1.2, -30, Ka), -0.19, 0.9),
       n(wi(i, t, $a, li(on), on - 1.25, on + 1.25), -3.06 - 0.2, 1),
       (i > 9 && t < 14) || t < -24)
     ) {
@@ -1116,10 +1059,10 @@
       let h = t < qe(i) + 4 ? 0.5 : 0.11;
       const roadGap = Math.sqrt(c) - ja;
       n(Math.max(0, roadGap - 0.3), l - h, 1.7);
-      if (i >= $a && i <= li(t) && t >= Math.min(approachLeft.z, approachRight.z) && t <= on - 1.25) {
+      if (i >= jt(walkCenter - 26) && i <= li(t) && t >= Math.min(approachLeft.z, approachRight.z) && t <= on - 1.25) {
         const walkLevel = -approachDrop * MathUtils.clamp((approachTop - t) /
           (approachTop - approachStart), 0, 1);
-        const shoulder = jt(1040) + 2;
+        const shoulder = $a + 2;
         const roadEdge = li(t) - ja * Math.hypot(1, zc);
         const across = MathUtils.clamp((i - shoulder) / (roadEdge - shoulder), 0, 1);
         const towardEntry = MathUtils.clamp((t - ee(186)) / (on - 1.25 - ee(186)), 0, 1);
@@ -1128,7 +1071,7 @@
         const bank = MathUtils.lerp(upper, roadLevel - 0.11, across);
         const clearance = Math.max(0, roadGap - 0.1);
         e = MathUtils.lerp(l - h, bank, Math.min(1, clearance / 1.2));
-        if (i <= jt(1040)) e = Math.min(e, t <= approachTop ? upper - vt.rise : upper);
+        if (i <= $a) e = Math.min(e, t <= approachTop ? upper - vt.rise : upper);
       }
     }
     if (i > -12 && i < -2 && t > -33 && t < on) {
@@ -1297,7 +1240,7 @@
           (p.push(x), (x += x < u - 8 || x > d + 8 ? 8 : 0.32));
         return p;
       },
-      e = [...t(-20, 34), $a, jt(1040), jt(1040) + 0.12].sort((a, b) => a - b),
+      e = [...t(-20, 34), jt(walkCenter - 26), $a, $a + 0.12].sort((a, b) => a - b),
       n = t(-50, 4),
       s = new PlaneGeometry(1, 1, e.length - 1, n.length - 1),
       { position: r, uv: o } = s.attributes,
@@ -1468,13 +1411,13 @@
     }
     fd(i, n, 2.6, tn("#88857e"));
     let { box: s, add: addStone, finish: r } = Fr(i),
-      o = jt(494);
+      o = jt(center);
     (s(Ie, o, -0.08, (Ka - 30) / 2, 2.25, 0.2, Ka + 30),
       s(Ie, -1.4, -0.08, -30.5, 3.8, 0.2, 1),
       s(Ie, ($a + li(on)) / 2, -3.06 - 0.11, on, li(on) - $a, 0.22, 1.8),
       s(Ie, od, -3.06 - 0.1, on + 6.5, 1.4, 0.2, 14.4));
     s(Ie, Oc - 0.75, -3.06 - 0.1, on, 1.5, 0.2, 1.4);
-    s(Ie, jt(1014), -0.12, (Ka + approachTop) / 2, 1.3, 0.24, Ka - approachTop);
+    s(Ie, jt(walkCenter), -0.12, (Ka + approachTop) / 2, 1.3, 0.24, Ka - approachTop);
     for (let step = 1; step < approachRisers; step++) {
       const front = approachTop - step * approachTread;
       const tread = new BoxGeometry(1.3, 0.32, approachTread);
@@ -1487,7 +1430,7 @@
         }
         tread.computeVertexNormals();
       }
-      addStone(Ie, tread, jt(1014), -approachDrop * step / approachRisers - 0.16,
+      addStone(Ie, tread, jt(walkCenter), -approachDrop * step / approachRisers - 0.16,
         front + approachTread / 2);
     }
     const stoneCount = Math.round(gardenPath.getLength() / 0.48);
@@ -1516,8 +1459,8 @@
     r();
     let a = sd(i);
     for (let [c, l] of [
-      [2.4, 10.1],
-      [15, 21.6],
+      [2.4, 6.3],
+      [9.7, 15.4],
     ])
       for (let h = c; h < l; h += 0.32)
         a.crown(Oc + h, 0.76, Ka - 0.65, 0.72, 0.6 + Pt() * 0.42, 8, 8624721);
@@ -1631,16 +1574,15 @@
     (o.target.position.set(...oe(440, -0.3, 375)), t.add(a, o, o.target));
     let c = [
         oe(163, 2.52, 162),
-        oe(635, 2.56, 161),
-        oe(807, 2.6, 397),
-        oe(360, -0.65, 540),
-        oe(627, 2.5, 388),
+        oe(431, 2.56, 161),
+        oe(534, 2.6, 362),
+        oe(250, -0.65, 390),
+        oe(346, 2.5, 370),
         oe(224.8, 0.19, 659),
         ...nd.map((T) => oe(T + 73, -3.06 + 2.55, 653)),
-        oe(lo + 29, -3.06 + 2.34, 287),
-        oe(482, -3.06 + 2.46, 281),
-        oe(lo + 776, -3.06 + 2.46, 281),
-        oe(109, -0.8, 578),
+        oe(lo + 29, -3.06 + 2.34, 316),
+        oe(482, -3.06 + 2.46, 316),
+        oe(lowerEast - 20, -3.06 + 2.46, 316),
         ...[-4.3, -1.45, 1.45, 4.3].map((T) => {
           const [x, z] = Yi(T, 4.8);
           return [x, 2.21, z];
@@ -1724,25 +1666,25 @@
     let u = [
         { eye: [-16.5, 20, 20], target: oe(475, -0.14, 376) },
         { eye: oe(12, 3.8, 860), target: oe(224.8, -0.4, 555) },
-        { eye: oe(278, 1.61, 254), target: oe(104, 1.04, 118), room: !0 },
-        { eye: oe(610, 1.68, 156), target: oe(700, 1.25, 29), room: true },
-        { eye: oe(495, 1.63, 49), target: oe(410, 1.34, 150), room: !0 },
-        { eye: oe(771, 1.58, 342), target: oe(937, 1.07, 415), room: !0 },
+        { eye: oe(205, 1.61, 251), target: oe(86, 1.04, 118), room: !0 },
+        { eye: oe(354, 1.68, 168), target: oe(475, 1.25, 61), room: true },
+        { eye: oe(center, 1.63, 52), target: oe(245, 1.34, 150), room: !0 },
+        { eye: oe(485, 1.58, 324), target: oe(604, 1.07, 397), room: !0 },
         {
-          eye: oe(lo + 576, -3.06 + 1.58, 704),
-          target: oe(lo + 604, -3.06 + 1.22, 545),
+          eye: oe(nd[2] + 28, -3.06 + 1.58, 704),
+          target: oe(nd[2] + 56, -3.06 + 1.22, 545),
           room: !0,
         },
         { eye: [20, 5, garageBack(ze) + 17], target: [ze, 1.1, garageBack(ze) + 4] },
         { eye: [31, 26, -2], target: [8, -0.4, -22] },
         { eye: [siteX, 300, siteZ + 10], target: [siteX, 0, siteZ], site: !0 },
-        { eye: oe(484, 1.62, 153), target: oe(351, -0.55, 161), room: !0 },
+        { eye: oe(256, 1.62, 130), target: oe(266, -1.18, 260), room: !0 },
         {
-          eye: oe(lo + 487, -3.06 + 1.62, 275),
-          target: oe(lo + 640, -3.06 + 1.33, 296),
+          eye: oe(lo + 487, -3.06 + 1.62, 309),
+          target: oe(lo + 640, -3.06 + 1.33, 330),
           room: !0,
         },
-        { eye: oe(493, 1.64, -119), target: oe(494, 1.32, 28), room: !0 },
+        { eye: oe(center, 1.64, -119), target: oe(center, 1.32, upperNorth), room: !0 },
       ],
       d = 0;
     function p(T) {
