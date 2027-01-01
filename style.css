@@ -86,12 +86,13 @@ dialog form { float:right }
 .plan-view p { color:var(--cp-text-muted); max-width:84ch; font-size:15px }
 .sheet { overflow:auto; margin:16px 0 20px; padding:8px }
 .sheet svg { display:block; width:100%; min-width:760px; stroke:var(--cp-text-muted); fill:none; stroke-width:1.4 }
-.plan-view svg text { font:14px "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; text-anchor:middle; fill:var(--cp-text); stroke:none }
-.plan-view .wall { stroke:var(--cp-text); stroke-width:6 }
-.plan-view .wood { fill:var(--cp-bg) }
-.plan-view .soft { fill:var(--cp-surface-soft) }
-.plan-view .water { fill:var(--cp-highlight) }
-.plan-view .route { stroke:var(--cp-accent); stroke-width:2.5; marker-end:url(#arrow) }
+/* Shared SVG symbols are rendered in a <use> shadow tree. */
+.plan-view svg text, :is(#suite, #table, #stair, #outside-stairs) text { font:14px "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif; text-anchor:middle; fill:var(--cp-text); stroke:none }
+.wall { stroke:var(--cp-text); stroke-width:6 }
+.wood { fill:var(--cp-bg) }
+.soft { fill:var(--cp-surface-soft) }
+.water { fill:var(--cp-highlight) }
+.route { stroke:var(--cp-accent); stroke-width:2.5; marker-end:url(#arrow) }
 .plan-view .key { fill:var(--cp-accent); font-weight:700 }
 .plan-view footer { color:var(--cp-text-muted); padding-top:12px; border-top:1px solid var(--cp-border) }
 .plan-view .legend { margin-top:0; font-size:13px }
